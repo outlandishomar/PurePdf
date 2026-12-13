@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">Accueil</string>
-    <string name="title_open">Ouvert</string>
-    <string name="title_settings">Options</string>
-    <string name="title_recents">Recents</string>
-    <string name="title_favourites">Favoris</string>
     <string name="text_review_the_app">Vous aimez cette application ?\nS\'il vous plaît, laissez un commentaire ⭐ sur Google Play.\nCe n\'est que quelques secondes pour vous 😊</string>
     <string name="button_review_the_app_now">Vérifier maintenant</string>
-    <string name="text_review_the_app_later">Réviser plus tard</string>
-    <string name="text_donate_liberapay">Vous avez déjà ouvert l\'application {n_times} fois. J\'espère que vous l\'aimez. Si c\'est et que vous voulez soutenir mon travail, pensez à m\'acheter un café.</string>
-    <string name="button_donate_liberapay">Faites un don maintenant!</string>
-    <string name="text_follow_on_instagram_the_app">Je viens de créer le compte Instagram de l\'application.\nVous y trouverez des conseils, des curiosités et quelque chose d\'autre ! 😉\nSuivez-le maintenant 💙</string>
-    <string name="button_follow_instagram_the_app_now">Suivre sur Instagram</string>
+    <string name="text_donate">Vous avez déjà ouvert l\'application {n_times} fois. J\'espère que vous l\'aimez. Si c\'est et que vous voulez soutenir mon travail, pensez à m\'acheter un café.</string>
+    <string name="button_donate">Faites un don maintenant!</string>
     <string name="select_file_intent">Sélectionner un fichier</string>
     <string name="share_file_intent">Partager le fichier</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">Appuyez sur la section rouge transparente pour afficher à nouveau la barre supérieure, qui disparaît lorsque vous faites défiler.\nAprès 5 secondes, la barre est également cachée et pour la faire défiler à nouveau.</string>
     <string name="text_tap_here_to_show_go_to_dialog">Appuyez ici pour afficher le panneau \"Aller à\", afin que vous puissiez accéder rapidement à une page spécifique.</string>
     <string name="text_tap_here_to_show_menu_panel">Appuyez ici pour afficher le panneau du menu, afin de pouvoir activer ou désactiver certaines options (lumière de nuit, plein écran, etc.).</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">Partager ce fichier</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">Enregistrer ce fichier</string>
     <string name="tooltip_close_app">Fermer l\'application</string>
     <string name="tooltip_go_to_the_page">Aller à la page insérée</string>
     <string name="tooltip_close_panel">Fermer ce panneau</string>
-    <string name="tooltip_ok_button">OK, continue</string>
     <string name="tooltip_open_file_password">Ouvrir ce fichier</string>
     <string name="tooltip_review_now">Accédez à votre app store et commentez maintenant</string>
-    <string name="tooltip_follow_now">Allez sur Instagram et suivez le compte de l\'application</string>
-    <string name="tooltip_add_to_bookmarks">Ajouter la page actuelle aux favoris</string>
-    <string name="tooltip_remove_from_bookmarks">Supprimer la page courante des favoris</string>
     <string name="tooltip_see_all_bookmarks">Voir tous les signets</string>
     <string name="tooltip_close_bookmarks">Fermer tous les signets</string>
     <string name="tooltip_get_help">Obtenir de l\'aide</string>

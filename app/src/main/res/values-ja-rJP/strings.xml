@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">ホーム</string>
-    <string name="title_open">開く</string>
-    <string name="title_settings">設定</string>
-    <string name="title_recents">Recents</string>
-    <string name="title_favourites">お気に入り</string>
     <string name="text_review_the_app">このアプリは気に入っていただけましたか？\nGoogle Playでレビュー⭐を残してください。\n😊</string>
     <string name="button_review_the_app_now">今すぐレビュー</string>
-    <string name="text_review_the_app_later">後で確認</string>
-    <string name="text_donate_liberapay">既に {n_times} 回アプリを開いています。気に入っていただけたら幸いです。 それがであり、私の仕事をサポートしたいと思うなら、私にコーヒーを買うことを検討しなさい。</string>
-    <string name="button_donate_liberapay">今すぐ寄付！</string>
-    <string name="text_follow_on_instagram_the_app">アプリのInstagramアカウントを作成しました。\nそこにはヒント、好奇心などがあります！ 😉\n今すぐフォローしてください 💙</string>
-    <string name="button_follow_instagram_the_app_now">Instagramでフォロー</string>
+    <string name="text_donate">既に {n_times} 回アプリを開いています。気に入っていただけたら幸いです。 それがであり、私の仕事をサポートしたいと思うなら、私にコーヒーを買うことを検討しなさい。</string>
+    <string name="button_donate">今すぐ寄付！</string>
     <string name="select_file_intent">ファイルを選択</string>
     <string name="share_file_intent">ファイルを共有</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">透明な赤いセクションをタップすると、スクロールすると消えるバーが再び表示されます。\n5秒後、バーも隠され、再びスクロールして表示されます。</string>
     <string name="text_tap_here_to_show_go_to_dialog">「移動」パネルを表示するには、ここをタップしてください。これにより、特定のページにすばやく移動できます。</string>
     <string name="text_tap_here_to_show_menu_panel">ここをタップするとメニューパネルが表示されるので、いくつかのオプション(夜間ライト、フルスクリーンなど)をオンまたはオフにできます。</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">このファイルを共有</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">このファイルを保存</string>
     <string name="tooltip_close_app">アプリを閉じる</string>
     <string name="tooltip_go_to_the_page">挿入されたページに移動</string>
     <string name="tooltip_close_panel">このパネルを閉じる</string>
-    <string name="tooltip_ok_button">OK, continue</string>
     <string name="tooltip_open_file_password">このファイルを開く</string>
     <string name="tooltip_review_now">App Storeに移動して今すぐレビュー</string>
-    <string name="tooltip_follow_now">Instagramに移動し、アプリのアカウントに従ってください</string>
-    <string name="tooltip_add_to_bookmarks">現在のページをブックマークに追加</string>
-    <string name="tooltip_remove_from_bookmarks">ブックマークから現在のページを削除</string>
     <string name="tooltip_see_all_bookmarks">すべてのブックマークを表示</string>
     <string name="tooltip_close_bookmarks">すべてのブックマークを閉じる</string>
     <string name="tooltip_get_help">ヘルプを見る</string>

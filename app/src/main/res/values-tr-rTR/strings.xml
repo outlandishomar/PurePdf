@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">Ana Sayfa</string>
-    <string name="title_open">Açık</string>
-    <string name="title_settings">Ayarlar</string>
-    <string name="title_recents">Son Eklenenler</string>
-    <string name="title_favourites">Favoriler</string>
     <string name="text_review_the_app">Bu uygulamayı beğendiniz mi?\nLütfen Google Play\'de bir değerlendirme bırakın⭐.\nSadece birkaç saniyeniz var 😊</string>
     <string name="button_review_the_app_now">Şimdi incele</string>
-    <string name="text_review_the_app_later">Daha sonra incele</string>
-    <string name="text_donate_liberapay">Uygulamayı zaten {n_time} kez açtın. Umarım beğenirsin. Eğer öyleyse ve işime destek olmak istiyorsan, bana bir kahve ısmarlamayı düşün.</string>
-    <string name="button_donate_liberapay">Hemen bağış yapın!</string>
-    <string name="text_follow_on_instagram_the_app">Uygulamanın Instagram hesabını yeni oluşturdum.\nİpuçlarını, merak ettiklerini ve başka şeyleri burada bulabilirsin!😉\nHemen takip et 💙</string>
-    <string name="button_follow_instagram_the_app_now">Instagram\'da takip et</string>
+    <string name="text_donate">Uygulamayı zaten {n_time} kez açtın. Umarım beğenirsin. Eğer öyleyse ve işime destek olmak istiyorsan, bana bir kahve ısmarlamayı düşün.</string>
+    <string name="button_donate">Hemen bağış yapın!</string>
     <string name="select_file_intent">Dosya seç</string>
     <string name="share_file_intent">Dosyayı paylaş</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">Kaydırdığınızda kaybolan üst çubuğu tekrar göstermek için şeffaf kırmızı bölüme dokunun.\n5 saniye sonra çubuk da gizlenir ve tekrar kaydırmak için gösterilir.</string>
     <string name="text_tap_here_to_show_go_to_dialog">Hızlı bir şekilde belirli bir sayfaya gidebilmeniz için \"Git\" panelini göstermek üzere buraya dokunun.</string>
     <string name="text_tap_here_to_show_menu_panel">Menü panelini göstermek için buraya dokunun, böylece bazı seçenekleri (gece lambası, tam ekran vb.) açabilir veya kapatabilirsiniz.</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">Bu dosyayı paylaş</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">Bu dosyayı kaydet</string>
     <string name="tooltip_close_app">Uygulamayı kapat</string>
     <string name="tooltip_go_to_the_page">Eklenen sayfaya gidin</string>
     <string name="tooltip_close_panel">Bu paneli kapat</string>
-    <string name="tooltip_ok_button">Tamam, devam et</string>
     <string name="tooltip_open_file_password">Bu dosyayı aç</string>
     <string name="tooltip_review_now">Uygulama mağazanıza gidin ve şimdi inceleyin</string>
-    <string name="tooltip_follow_now">Instagram\'a gidin ve uygulama hesabını takip edin</string>
-    <string name="tooltip_add_to_bookmarks">Geçerli sayfayı yer işaretlerine ekle</string>
-    <string name="tooltip_remove_from_bookmarks">Geçerli sayfayı yer işaretlerinden kaldır</string>
     <string name="tooltip_see_all_bookmarks">Tüm yer işaretlerini gör</string>
     <string name="tooltip_close_bookmarks">Tüm yer işaretlerini kapat</string>
     <string name="tooltip_get_help">Yardım alın</string>

@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">Acasă</string>
-    <string name="title_open">Deschideți</string>
-    <string name="title_settings">Setări</string>
-    <string name="title_recents">Recents</string>
-    <string name="title_favourites">Favorite</string>
     <string name="text_review_the_app">Îți place această aplicație?\nTe rugăm să lași o recenzie ⭐ pe Google Play.\nSunt doar câteva secunde pentru tine 😊</string>
     <string name="button_review_the_app_now">Revizuiește acum</string>
-    <string name="text_review_the_app_later">Evaluează mai târziu</string>
-    <string name="text_donate_liberapay">Ai deschis aplicația deja {n_times} ori. Sper că îți place. Dacă este şi doriţi să îmi susţineţi munca, luaţi în considerare să îmi cumpăraţi o cafea.</string>
-    <string name="button_donate_liberapay">Donează acum!</string>
-    <string name="text_follow_on_instagram_the_app">Tocmai am creat contul Instagram al aplicației.\nAici, veți găsi sfaturi, curiozități și altceva! 😉\nUrmăriți-l acum 💙</string>
-    <string name="button_follow_instagram_the_app_now">Urmăriți pe Instagram</string>
+    <string name="text_donate">Ai deschis aplicația deja {n_times} ori. Sper că îți place. Dacă este şi doriţi să îmi susţineţi munca, luaţi în considerare să îmi cumpăraţi o cafea.</string>
+    <string name="button_donate">Donează acum!</string>
     <string name="select_file_intent">Selectaţi fişierul</string>
     <string name="share_file_intent">Distribuie fișierul</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">Atingeți secțiunea transparentă roșu pentru a afișa din nou bara de sus, care dispare atunci când derulați.\nDupă 5 secunde, bara este ascunsă și afișează din nou derularea.</string>
     <string name="text_tap_here_to_show_go_to_dialog">Apăsați aici pentru a afișa panoul \"Mergi la\", astfel încât să puteți merge rapid la o anumită pagină.</string>
     <string name="text_tap_here_to_show_menu_panel">Apăsați aici pentru a afișa panoul de meniu, astfel încât să puteți activa sau dezactiva unele opțiuni (lumina nopții, ecran complet, etc.).</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">Distribuie acest fișier</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">Salvează acest fișier</string>
     <string name="tooltip_close_app">Închide aplicația</string>
     <string name="tooltip_go_to_the_page">Mergeți la pagina inserată</string>
     <string name="tooltip_close_panel">Închide acest panou</string>
-    <string name="tooltip_ok_button">OK, continue</string>
     <string name="tooltip_open_file_password">Deschide acest fișier</string>
     <string name="tooltip_review_now">Mergeți la magazinul de aplicații și examinați acum</string>
-    <string name="tooltip_follow_now">Mergeți la Instagram și urmați contul de aplicații</string>
-    <string name="tooltip_add_to_bookmarks">Adaugă pagina curentă la marcaje</string>
-    <string name="tooltip_remove_from_bookmarks">Elimină pagina curentă din marcaje</string>
     <string name="tooltip_see_all_bookmarks">Vezi toate marcajele</string>
     <string name="tooltip_close_bookmarks">Închide toate marcajele</string>
     <string name="tooltip_get_help">Obțineți ajutor</string>

@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">Home</string>
-    <string name="title_open">Apri</string>
-    <string name="title_settings">Impostazioni</string>
-    <string name="title_recents">Recenti</string>
-    <string name="title_favourites">Preferiti</string>
     <string name="text_review_the_app">Ti piace questa app?\nPer favore, lascia una recensione ⭐ su Google Play.\nÈ solo qualche secondo per te 😊</string>
     <string name="button_review_the_app_now">Recensisci ora</string>
-    <string name="text_review_the_app_later">Recensisci più tardi</string>
-    <string name="text_donate_liberapay">Hai aperto l\'app già {n_times} volte. Spero che ti piaccia. Se è così, e vuoi sostenere il mio lavoro, offrimi un caffè.</string>
-    <string name="button_donate_liberapay">Dona ora!</string>
-    <string name="text_follow_on_instagram_the_app">Ho appena creato l\'account Instagram dell\'app.\nQui troverai consigli, curiosità e qualcos\'altro! 😉\nSeguilo ora 💙</string>
-    <string name="button_follow_instagram_the_app_now">Segui su Instagram</string>
+    <string name="text_donate">Hai aperto l\'app già {n_times} volte. Spero che ti piaccia. Se è così, e vuoi sostenere il mio lavoro, offrimi un caffè.</string>
+    <string name="button_donate">Dona ora!</string>
     <string name="select_file_intent">Seleziona file</string>
     <string name="share_file_intent">Condividi file</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">Toccare la sezione rossa trasparente per mostrare nuovamente la barra in alto, che scompare quando si scorre.\nDopo 5 secondi anche la barra viene nascosta e per mostrarla di nuovo scorrere.</string>
     <string name="text_tap_here_to_show_go_to_dialog">Tocca qui per mostrare il pannello \"Vai a\" in modo da poter accedere rapidamente a una pagina specifica.</string>
     <string name="text_tap_here_to_show_menu_panel">Tocca qui per mostrare il pannello dei menu, in modo da poter attivare o disattivare alcune opzioni (luce notturna, schermo intero, ecc.).</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">Condividi questo documento</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">Salva questo file</string>
     <string name="tooltip_close_app">Chiudi app</string>
     <string name="tooltip_go_to_the_page">Va alla pagina inserita</string>
     <string name="tooltip_close_panel">Chiudi questo pannello</string>
-    <string name="tooltip_ok_button">OK, continue</string>
     <string name="tooltip_open_file_password">Apri questo documento</string>
     <string name="tooltip_review_now">Vai al tuo store delle app e recensisci ora</string>
-    <string name="tooltip_follow_now">Vai su Instagram e segui l\'account app</string>
-    <string name="tooltip_add_to_bookmarks">Aggiungi la pagina corrente ai segnalibri</string>
-    <string name="tooltip_remove_from_bookmarks">Rimuove la pagina corrente dai segnalibri</string>
     <string name="tooltip_see_all_bookmarks">Vedi tutti i segnalibri</string>
     <string name="tooltip_close_bookmarks">Chiudi tutti i segnalibri</string>
     <string name="tooltip_get_help">Ottieni aiuto</string>

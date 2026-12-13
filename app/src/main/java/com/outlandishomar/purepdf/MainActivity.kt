@@ -101,8 +101,9 @@ object RecentsManager {
         currentList.add(0, RecentPdf(uri.toString(), name, System.currentTimeMillis(), isFav))
         
         // Keep only top 20
-        if (currentList.size > 20) {
-            currentList.removeLast()
+        // removeAt(lastIndex) بدل removeLast(): الأخيرة بتتحول لدالة Java 21 مش موجودة قبل أندرويد 15
+        while (currentList.size > 20) {
+            currentList.removeAt(currentList.lastIndex)
         }
         
         // Serialize
@@ -168,8 +169,6 @@ fun getFileName(context: Context, uri: Uri): String {
 }
 
 class MainActivity : AppCompatActivity() {
-
-    val RECENT_FILES = "recents"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -524,26 +523,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun loadFavourites() {
-        val recentFiles: String? =
-            getSharedPreferences(RECENT_FILES, Context.MODE_PRIVATE).getString(RECENT_FILES, "")
-        var recentFilesToSave = ""
-        var recentFilesParts = recentFiles?.split("/:::/")
-        var i = 0
-        var added_i = 0
-        while (i < recentFilesParts!!.size) {
-            val recentFilesParts2 = recentFilesParts[i].split(":::")
-
-            if (recentFilesParts2.size == 3 && recentFilesParts2[2] == "true") {
-                if (added_i > 0) recentFilesToSave += "/:::/"
-                recentFilesToSave += "${recentFilesParts2[0]}:::${recentFilesParts2[1]}:::${recentFilesParts2[2]}"
-                added_i++
-                //println("Recent ${i}:\ndate:${recentFilesParts2[0]}\nuri:${recentFilesParts2[1]}\nfavourite:${recentFilesParts2[2]}\n\n")
-            }
-            i++
-        }
-    }
-
     fun openPDFFile(uri: Uri? = null) {
         val intent = Intent(this@MainActivity, PDFViewer::class.java)
         if (uri != null) {
@@ -788,173 +767,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
-
-    private fun createPdfFromText(text: String, outputFile: java.io.File) {
-        val document = PdfDocument()
-        val paint = android.text.TextPaint().apply {
-            textSize = 12f
-            color = android.graphics.Color.BLACK
-            isAntiAlias = true
-            typeface = android.graphics.Typeface.DEFAULT
-        }
-
-        val pageWidth = 595 // A4 width in points
-        val pageHeight = 842 // A4 height in points
-        val margin = 50
-        val textWidth = pageWidth - 2 * margin
-        val maxTextHeight = pageHeight - 2 * margin
-
-        if (text.isBlank()) {
-            val pageInfo = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, 1).create()
-            val page = document.startPage(pageInfo)
-            document.finishPage(page)
-            java.io.FileOutputStream(outputFile).use { document.writeTo(it) }
-            document.close()
-            return
-        }
-
-        var offset = 0
-        var pageNum = 0
-
-        while (offset < text.length) {
-            pageNum++
-            val remaining = text.substring(offset)
-
-            val fullLayout = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-                android.text.StaticLayout.Builder
-                    .obtain(remaining, 0, remaining.length, paint, textWidth)
-                    .setAlignment(android.text.Layout.Alignment.ALIGN_NORMAL)
-                    .setLineSpacing(0f, 1.5f)
-                    .build()
-            } else {
-                @Suppress("DEPRECATION")
-                android.text.StaticLayout(
-                    remaining, paint, textWidth,
-                    android.text.Layout.Alignment.ALIGN_NORMAL, 1.5f, 0f, false
-                )
-            }
-
-            // Find how many lines fit on this page
-            var lastLine = 0
-            for (i in 0 until fullLayout.lineCount) {
-                if (fullLayout.getLineBottom(i) > maxTextHeight) break
-                lastLine = i
-            }
-
-            val charEnd = fullLayout.getLineEnd(lastLine)
-            val pageText = remaining.substring(0, charEnd)
-
-            val pageLayout = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-                android.text.StaticLayout.Builder
-                    .obtain(pageText, 0, pageText.length, paint, textWidth)
-                    .setAlignment(android.text.Layout.Alignment.ALIGN_NORMAL)
-                    .setLineSpacing(0f, 1.5f)
-                    .build()
-            } else {
-                @Suppress("DEPRECATION")
-                android.text.StaticLayout(
-                    pageText, paint, textWidth,
-                    android.text.Layout.Alignment.ALIGN_NORMAL, 1.5f, 0f, false
-                )
-            }
-
-            val pageInfo = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNum).create()
-            val page = document.startPage(pageInfo)
-            page.canvas.save()
-            page.canvas.translate(margin.toFloat(), margin.toFloat())
-            pageLayout.draw(page.canvas)
-            page.canvas.restore()
-            document.finishPage(page)
-
-            offset += charEnd
-        }
-
-        java.io.FileOutputStream(outputFile).use { document.writeTo(it) }
-        document.close()
-    }
-
-    private fun saveEditedTextAsNew(text: String, fileName: String) {
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                val outputDir = java.io.File(filesDir, "edited_pdfs")
-                if (!outputDir.exists()) outputDir.mkdirs()
-                val cleanName = fileName.removeSuffix(".pdf")
-                val outputFile = java.io.File(outputDir, "$cleanName.pdf")
-
-                createPdfFromText(text, outputFile)
-
-                val fileUri = FileProvider.getUriForFile(this@MainActivity, "com.outlandishomar.purepdf.fileprovider", outputFile)
-                RecentsManager.saveRecent(this@MainActivity, fileUri, outputFile.name)
-
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, "Saved: ${outputFile.name}", Toast.LENGTH_SHORT).show()
-                    openPDFFile(fileUri)
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, "Failed to save PDF", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
-
-    private fun overwriteOriginalPdf(uri: Uri, text: String) {
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                // Step 1: Generate new PDF in cache/temp
-                val tempFile = java.io.File(cacheDir, "temp_edit_${System.currentTimeMillis()}.pdf")
-                createPdfFromText(text, tempFile)
-
-                // Step 2: Verify temp file was created successfully
-                if (!tempFile.exists() || tempFile.length() == 0L) {
-                    throw Exception("Failed to create temporary PDF")
-                }
-
-                // Step 3: Overwrite the original
-                val scheme = uri.scheme
-                if (scheme == "file") {
-                    // Direct file access
-                    val originalFile = java.io.File(uri.path!!)
-                    val originalName = originalFile.name
-                    val originalParent = originalFile.parentFile
-                    originalFile.delete()
-                    val targetFile = java.io.File(originalParent, originalName)
-                    tempFile.copyTo(targetFile, overwrite = true)
-                    tempFile.delete()
-                } else {
-                    // Content URI - use contentResolver
-                    val outputStream = contentResolver.openOutputStream(uri, "wt")
-                    if (outputStream != null) {
-                        tempFile.inputStream().use { input ->
-                            outputStream.use { output ->
-                                input.copyTo(output)
-                            }
-                        }
-                        tempFile.delete()
-                    } else {
-                        tempFile.delete()
-                        throw Exception("Cannot write to original file")
-                    }
-                }
-
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, "Original PDF overwritten successfully", Toast.LENGTH_SHORT).show()
-                    openPDFFile(uri)
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                // Clean up temp file
-                java.io.File(cacheDir, "temp_edit_*.pdf").let {
-                    if (it.exists()) it.delete()
-                }
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, "Failed to overwrite: ${e.message}", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
-
 
 
     private fun applyWatermark(uri: Uri, config: WatermarkConfig) {

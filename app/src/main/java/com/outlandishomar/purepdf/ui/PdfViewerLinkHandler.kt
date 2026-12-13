@@ -11,7 +11,7 @@ import com.github.barteksc.pdfviewer.model.LinkTapEvent
 import com.outlandishomar.purepdf.R
 
 
-class SavPdfViewerLinkHandler(private val pdfView: PDFView) : LinkHandler {
+class PdfViewerLinkHandler(private val pdfView: PDFView) : LinkHandler {
     override fun handleLinkEvent(event: LinkTapEvent) {
         val uri = event.link.uri
         val page = event.link.destPageIdx

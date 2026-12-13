@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">Hauptseite</string>
-    <string name="title_open">Öffnen</string>
-    <string name="title_settings">Einstellungen</string>
-    <string name="title_recents">Recents</string>
-    <string name="title_favourites">Favoriten</string>
     <string name="text_review_the_app">Gefällt Ihnen diese App?\nBitte hinterlassen Sie eine Bewertung ⭐ auf Google Play.\nEs ist nur ein paar Sekunden für Sie 😊</string>
     <string name="button_review_the_app_now">Jetzt prüfen</string>
-    <string name="text_review_the_app_later">Später überprüfen</string>
-    <string name="text_donate_liberapay">You opened the app already {n_times} times. I hope you like it. If it is and you want to support my work, consider to buy me a coffee.</string>
-    <string name="button_donate_liberapay">Spende jetzt!</string>
-    <string name="text_follow_on_instagram_the_app">Ich habe gerade den Instagram-Account der App erstellt.\nDort findest du Tipps, Kuriositäten und etwas anderes! 😉\nFolge ihm jetzt 💙</string>
-    <string name="button_follow_instagram_the_app_now">Auf Instagram folgen</string>
+    <string name="text_donate">You opened the app already {n_times} times. I hope you like it. If it is and you want to support my work, consider to buy me a coffee.</string>
+    <string name="button_donate">Spende jetzt!</string>
     <string name="select_file_intent">Datei auswählen</string>
     <string name="share_file_intent">Datei teilen</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">Tippen Sie auf den transparenten roten Bereich, um die obere Leiste wieder anzuzeigen, die beim Scrollen verschwindet.\nNach 5 Sekunden wird auch die Leiste ausgeblendet und wieder scrollen.</string>
     <string name="text_tap_here_to_show_go_to_dialog">Tippen Sie hier, um das \"Gehe zu\" Panel anzuzeigen, so dass Sie schnell zu einer bestimmten Seite gehen können.</string>
     <string name="text_tap_here_to_show_menu_panel">Tippen Sie hier, um das Menüfenster anzuzeigen, damit Sie einige Optionen ein- oder ausschalten können (Nachtlicht, Vollbild, etc.).</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">Diese Datei teilen</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">Datei speichern</string>
     <string name="tooltip_close_app">App schließen</string>
     <string name="tooltip_go_to_the_page">Zur eingefügten Seite gehen</string>
     <string name="tooltip_close_panel">Dieses Panel schließen</string>
-    <string name="tooltip_ok_button">OK, continue</string>
     <string name="tooltip_open_file_password">Datei öffnen</string>
     <string name="tooltip_review_now">Gehen Sie zu Ihrem App Store und überprüfen Sie jetzt</string>
-    <string name="tooltip_follow_now">Gehen Sie zu Instagram und folgen Sie dem App-Konto</string>
-    <string name="tooltip_add_to_bookmarks">Die aktuelle Seite zu Lesezeichen hinzufügen</string>
-    <string name="tooltip_remove_from_bookmarks">Entferne die aktuelle Seite aus den Lesezeichen</string>
     <string name="tooltip_see_all_bookmarks">Alle Lesezeichen anzeigen</string>
     <string name="tooltip_close_bookmarks">Alle Lesezeichen schließen</string>
     <string name="tooltip_get_help">Hilfe erhalten</string>

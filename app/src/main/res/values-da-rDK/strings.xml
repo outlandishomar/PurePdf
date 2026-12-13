@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">Hjem</string>
-    <string name="title_open">Åbn</string>
-    <string name="title_settings">Indstillinger</string>
-    <string name="title_recents">Recents</string>
-    <string name="title_favourites">Favoritter</string>
     <string name="text_review_the_app">Kan du lide denne app?\nForlad venligst en anmeldelse ⭐ på Google Play.\nDet er blot et par sekunder for dig 😊</string>
     <string name="button_review_the_app_now">Gennemgå nu</string>
-    <string name="text_review_the_app_later">Gennemgå senere</string>
-    <string name="text_donate_liberapay">Du åbnede app\'en allerede {n_times} gange. Jeg håber du kan lide det. Hvis det er, og du ønsker at støtte mit arbejde, overveje at købe mig en kaffe.</string>
-    <string name="button_donate_liberapay">Donér nu!</string>
-    <string name="text_follow_on_instagram_the_app">Jeg har netop oprettet Instagram-kontoen i appen.\nDer, vil du finde tips, nysgerrigheder og noget andet! 😉\nFølg det nu 💙</string>
-    <string name="button_follow_instagram_the_app_now">Følg på Instagram</string>
+    <string name="text_donate">Du åbnede app\'en allerede {n_times} gange. Jeg håber du kan lide det. Hvis det er, og du ønsker at støtte mit arbejde, overveje at købe mig en kaffe.</string>
+    <string name="button_donate">Donér nu!</string>
     <string name="select_file_intent">Vælg fil</string>
     <string name="share_file_intent">Del fil</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">Tryk på den gennemsigtige røde sektion for at vise den øverste bar igen, hvilket forsvinder, når du ruller.\nEfter 5 sekunder er bjælken også skjult og for at vise den igen rulle.</string>
     <string name="text_tap_here_to_show_go_to_dialog">Tryk her for at vise panelet \"Gå til\", så du hurtigt kan gå til en bestemt side.</string>
     <string name="text_tap_here_to_show_menu_panel">Tryk her for at vise menupanelet, så du kan tænde eller slukke nogle indstillinger (natlys, fuldskærm osv.).</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">Del denne fil</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">Gem denne fil</string>
     <string name="tooltip_close_app">Luk app</string>
     <string name="tooltip_go_to_the_page">Gå til den indsatte side</string>
     <string name="tooltip_close_panel">Luk dette panel</string>
-    <string name="tooltip_ok_button">OK, continue</string>
     <string name="tooltip_open_file_password">Åbn denne fil</string>
     <string name="tooltip_review_now">Gå til din app butik og gennemse nu</string>
-    <string name="tooltip_follow_now">Gå til Instagram og følg app-kontoen</string>
-    <string name="tooltip_add_to_bookmarks">Tilføj den aktuelle side til bogmærker</string>
-    <string name="tooltip_remove_from_bookmarks">Fjern den aktuelle side fra bogmærker</string>
     <string name="tooltip_see_all_bookmarks">Se alle bogmærker</string>
     <string name="tooltip_close_bookmarks">Luk alle bogmærker</string>
     <string name="tooltip_get_help">Få hjælp</string>

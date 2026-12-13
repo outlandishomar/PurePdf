@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">Αρχική</string>
-    <string name="title_open">Άνοιγμα</string>
-    <string name="title_settings">Ρυθμίσεις</string>
-    <string name="title_recents">Recents</string>
-    <string name="title_favourites">Αγαπημένα</string>
     <string name="text_review_the_app">Σας αρέσει αυτή η εφαρμογή?\nΠαρακαλώ, αφήστε μια κριτική ⭐ στο Google Play.\nΕίναι μόλις λίγα δευτερόλεπτα για σας 😊</string>
     <string name="button_review_the_app_now">Επανεξέταση τώρα</string>
-    <string name="text_review_the_app_later">Επανεξέταση αργότερα</string>
-    <string name="text_donate_liberapay">You opened the app already {n_times} times. I hope you like it. If it is and you want to support my work, consider to buy me a coffee.</string>
-    <string name="button_donate_liberapay">Δωρεά τώρα!</string>
-    <string name="text_follow_on_instagram_the_app">Μόλις δημιούργησα το λογαριασμό Instagram της εφαρμογής.\nΕκεί, θα βρείτε συμβουλές, περιέργειες και κάτι άλλο! 😉\nΑκολουθήστε το τώρα 💙</string>
-    <string name="button_follow_instagram_the_app_now">Ακολουθήστε στο Instagram</string>
+    <string name="text_donate">You opened the app already {n_times} times. I hope you like it. If it is and you want to support my work, consider to buy me a coffee.</string>
+    <string name="button_donate">Δωρεά τώρα!</string>
     <string name="select_file_intent">Επιλογή αρχείου</string>
     <string name="share_file_intent">Κοινή χρήση αρχείου</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">Πατήστε το διαφανές κόκκινο τμήμα για να εμφανιστεί ξανά η επάνω γραμμή, η οποία εξαφανίζεται όταν κυλήσετε.\nΜετά από 5 δευτερόλεπτα, η μπάρα είναι επίσης κρυμμένη και για να την εμφανίσετε ξανά κύλιση.</string>
     <string name="text_tap_here_to_show_go_to_dialog">Πατήστε εδώ για να δείτε τον πίνακα \"Πηγαίνετε στο\", ώστε να μπορείτε γρήγορα να μεταβείτε σε μια συγκεκριμένη σελίδα.</string>
     <string name="text_tap_here_to_show_menu_panel">Πατήστε εδώ για να εμφανίσετε τον πίνακα μενού, ώστε να μπορείτε να ενεργοποιήσετε ή να απενεργοποιήσετε κάποιες επιλογές (νυχτερινό φως, πλήρη οθόνη, κλπ.).</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">Κοινοποίηση αυτού του αρχείου</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">Αποθήκευση αυτού του αρχείου</string>
     <string name="tooltip_close_app">Κλείσιμο εφαρμογής</string>
     <string name="tooltip_go_to_the_page">Μετάβαση στη σελίδα που έχει εισαχθεί</string>
     <string name="tooltip_close_panel">Κλείσιμο αυτού του πίνακα</string>
-    <string name="tooltip_ok_button">OK, continue</string>
     <string name="tooltip_open_file_password">Άνοιγμα αυτού του αρχείου</string>
     <string name="tooltip_review_now">Πηγαίνετε στο κατάστημά σας και αξιολογήστε τώρα</string>
-    <string name="tooltip_follow_now">Πηγαίνετε στο Instagram και ακολουθήστε τον λογαριασμό της εφαρμογής</string>
-    <string name="tooltip_add_to_bookmarks">Προσθήκη της τρέχουσας σελίδας στους σελιδοδείκτες</string>
-    <string name="tooltip_remove_from_bookmarks">Αφαίρεση της τρέχουσας σελίδας από τους σελιδοδείκτες</string>
     <string name="tooltip_see_all_bookmarks">Δείτε όλους τους σελιδοδείκτες</string>
     <string name="tooltip_close_bookmarks">Κλείσιμο όλων των σελιδοδεικτών</string>
     <string name="tooltip_get_help">Λάβετε βοήθεια</string>

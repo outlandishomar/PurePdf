@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">Domů</string>
-    <string name="title_open">Otevřít</string>
-    <string name="title_settings">Nastavení</string>
-    <string name="title_recents">Recents</string>
-    <string name="title_favourites">Oblíbené</string>
     <string name="text_review_the_app">Líbí se vám tato aplikace?\nProsím, zanechte recenzi ⭐ na Google Play.\nJe to jen pár sekund pro vás 😊</string>
     <string name="button_review_the_app_now">Zkontrolovat nyní</string>
-    <string name="text_review_the_app_later">Zkontrolovat později</string>
-    <string name="text_donate_liberapay">You opened the app already {n_times} times. I hope you like it. If it is and you want to support my work, consider to buy me a coffee.</string>
-    <string name="button_donate_liberapay">Přispějte nyní!</string>
-    <string name="text_follow_on_instagram_the_app">Právě jsem vytvořil Instagramový účet aplikace.\nTam najdeš tipy, kuriozity a něco jiného! 😉\nSleduj to nyní 💙</string>
-    <string name="button_follow_instagram_the_app_now">Sledujte na Instagramu</string>
+    <string name="text_donate">You opened the app already {n_times} times. I hope you like it. If it is and you want to support my work, consider to buy me a coffee.</string>
+    <string name="button_donate">Přispějte nyní!</string>
     <string name="select_file_intent">Vybrat soubor</string>
     <string name="share_file_intent">Sdílet soubor</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">Klepnutím na průhlednou červenou sekci zobrazíte opět horní pruh, který zmizí, když se posouváte.\nPo 5 sekundách se lišta také skryje a znovu ji zobrazí.</string>
     <string name="text_tap_here_to_show_go_to_dialog">Klepnutím sem zobrazíte panel \"Přejít na\", abyste mohli rychle přejít na konkrétní stránku.</string>
     <string name="text_tap_here_to_show_menu_panel">Klepnutím sem zobrazíte panel nabídek, takže můžete zapnout nebo vypnout některé možnosti (noční světlo, celá obrazovka, atd.).</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">Sdílet tento soubor</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">Uložit tento soubor</string>
     <string name="tooltip_close_app">Zavřít aplikaci</string>
     <string name="tooltip_go_to_the_page">Přejít na vloženou stránku</string>
     <string name="tooltip_close_panel">Zavřít tento panel</string>
-    <string name="tooltip_ok_button">OK, continue</string>
     <string name="tooltip_open_file_password">Otevřít tento soubor</string>
     <string name="tooltip_review_now">Přejděte do vašeho obchodu s aplikacemi a zkontrolujte</string>
-    <string name="tooltip_follow_now">Přejděte na Instagram a sledujte účet aplikace</string>
-    <string name="tooltip_add_to_bookmarks">Přidat aktuální stránku do záložek</string>
-    <string name="tooltip_remove_from_bookmarks">Odstranit aktuální stránku ze záložek</string>
     <string name="tooltip_see_all_bookmarks">Zobrazit všechny záložky</string>
     <string name="tooltip_close_bookmarks">Zavřít všechny záložky</string>
     <string name="tooltip_get_help">Získat pomoc</string>

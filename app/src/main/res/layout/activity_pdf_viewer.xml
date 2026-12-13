@@ -1011,7 +1011,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/messageContainerLiberaPay"
+        android:id="@+id/messageContainerDonate"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="5dp"
@@ -1028,7 +1028,7 @@
         tools:visibility="gone">
 
         <TextView
-            android:id="@+id/messageTextLiberaPay"
+            android:id="@+id/messageTextDonate"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="5dp"
@@ -1040,17 +1040,17 @@
             android:paddingTop="10dp"
             android:paddingRight="20dp"
             android:paddingBottom="10dp"
-            android:text="@string/text_donate_liberapay"
+            android:text="@string/text_donate"
             android:textColor="?attr/colorOnPrimary"
             android:textSize="20sp"
-            app:layout_constraintBottom_toTopOf="@+id/buttonLiberaPay"
-            app:layout_constraintEnd_toStartOf="@+id/buttonHideMessageDialogLiberaPay"
+            app:layout_constraintBottom_toTopOf="@+id/buttonDonate"
+            app:layout_constraintEnd_toStartOf="@+id/buttonHideMessageDialogDonate"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:visibility="visible" />
 
         <ImageView
-            android:id="@+id/buttonHideMessageDialogLiberaPay"
+            android:id="@+id/buttonHideMessageDialogDonate"
             android:layout_width="40sp"
             android:layout_height="40sp"
             android:layout_marginTop="10dp"
@@ -1068,7 +1068,7 @@
             tools:visibility="visible" />
 
         <TextView
-            android:id="@+id/buttonLiberaPay"
+            android:id="@+id/buttonDonate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="5dp"
@@ -1078,83 +1078,13 @@
             android:padding="10dp"
             android:paddingStart="20dp"
             android:paddingEnd="20dp"
-            android:text="@string/button_donate_liberapay"
+            android:text="@string/button_donate"
             android:textColor="?attr/colorOnPrimary"
             android:textSize="20sp"
             android:textStyle="normal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             tools:visibility="visible" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/messageContainerInstagram"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginEnd="5dp"
-        android:layout_marginBottom="5dp"
-        android:background="@drawable/border_rounded"
-        android:elevation="5dp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@+id/pdfView"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <TextView
-            android:id="@+id/messageTextInstagram"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginRight="5dp"
-            android:layout_marginBottom="5dp"
-            android:background="@color/transparent"
-            android:paddingLeft="20dp"
-            android:paddingTop="10dp"
-            android:paddingRight="20dp"
-            android:paddingBottom="10dp"
-            android:text="@string/text_follow_on_instagram_the_app"
-            android:textColor="?attr/colorOnPrimary"
-            android:textSize="20sp"
-            app:layout_constraintBottom_toTopOf="@+id/buttonFollowNowInstagram"
-            app:layout_constraintEnd_toStartOf="@+id/buttonHideMessageDialogInstagram"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageView
-            android:id="@+id/buttonHideMessageDialogInstagram"
-            android:layout_width="40sp"
-            android:layout_height="40sp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="10dp"
-            android:background="@color/transparent"
-            android:contentDescription="@string/tooltip_close_panel"
-            android:padding="10sp"
-            android:scaleType="fitCenter"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_close"
-            tools:ignore="VectorDrawableCompat" />
-
-        <TextView
-            android:id="@+id/buttonFollowNowInstagram"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="5dp"
-            android:layout_marginBottom="5dp"
-            android:background="@drawable/button_rounded"
-            android:contentDescription="@string/tooltip_follow_now"
-            android:padding="10dp"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:text="@string/button_follow_instagram_the_app_now"
-            android:textColor="?attr/colorOnPrimary"
-            android:textSize="20sp"
-            android:textStyle="normal"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

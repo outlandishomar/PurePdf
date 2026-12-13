@@ -10,7 +10,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/thepdf_icon_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SavPDFViewer">
+        android:theme="@style/Theme.PurePdf">
         <activity
             android:name=".PDFViewer"
             android:configChanges="orientation|screenSize"

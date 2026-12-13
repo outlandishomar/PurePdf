@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_home">Al initio</string>
-    <string name="title_open">Aperir</string>
-    <string name="title_settings">Parametros</string>
-    <string name="title_recents">Recente</string>
-    <string name="title_favourites">Favoritos</string>
     <string name="text_review_the_app">Esque te place iste app?\nPer favor, lassa un recension ⭐ sur Google Play.\nIt\'s justo alcun secundas pro te 😊</string>
     <string name="button_review_the_app_now">Recense ora</string>
-    <string name="text_review_the_app_later">Recense plus tarde</string>
-    <string name="text_donate_liberapay">Tu aperiva le app jam {n_times} vices. Io spera que illo te place. Si il es assi e tu vole supportar mi labor, considera de comprar me un caffe.</string>
-    <string name="button_donate_liberapay">Dona ora!</string>
-    <string name="text_follow_on_instagram_the_app">Io ha justo create le conto Instagram del app.\nIllac, tu trovara consilios, curiositates e altero! 😉\nSeque lo ora 💙</string>
-    <string name="button_follow_instagram_the_app_now">Seque sur Instagram</string>
+    <string name="text_donate">Tu aperiva le app jam {n_times} vices. Io spera que illo te place. Si il es assi e tu vole supportar mi labor, considera de comprar me un caffe.</string>
+    <string name="button_donate">Dona ora!</string>
     <string name="select_file_intent">Selige un file</string>
     <string name="share_file_intent">Comparti un file</string>
-    <string name="print_file_intent">Print file</string>
-    <string name="no_file_to_print">No file to print</string>
     <string name="text_tap_here_to_show_the_top_bar">Tocca le section rubie transparente pro monstrar de novo le barra superior, que dispare quando tu rola.\nPost 5 secundas le barra es alsi celate e pro monstrar lo ancora rola.</string>
     <string name="text_tap_here_to_show_go_to_dialog">Tocca ci pro monstrar le pannello \"Ir a\", assi que tu pote rapidemente ir a un pagina specific.</string>
     <string name="text_tap_here_to_show_menu_panel">Tocca ci pro monstrar le pannello de menu, assi que tu pote activar o disactivar alcun optiones (luce nocturne, schermo plen, etc.).</string>
@@ -55,16 +45,11 @@
     <string name="tooltip_share_file">Compartir iste file</string>
     <string name="tooltip_lock_rotation">Lock the rotation</string>
     <string name="tooltip_unlock_rotation">Unlock the rotation</string>
-    <string name="tooltip_save_file">Salvar iste file</string>
     <string name="tooltip_close_app">Clauder app</string>
     <string name="tooltip_go_to_the_page">Ir al pagina inserite</string>
     <string name="tooltip_close_panel">Clauder iste pannello</string>
-    <string name="tooltip_ok_button">OK, continuar</string>
     <string name="tooltip_open_file_password">Aperir iste file</string>
     <string name="tooltip_review_now">Va a tu magazin del apps e recense ora</string>
-    <string name="tooltip_follow_now">Va a Instagram e seque le conto del app</string>
-    <string name="tooltip_add_to_bookmarks">Adder le pagina actual al marcapaginas</string>
-    <string name="tooltip_remove_from_bookmarks">Remover le pagina actual del marcapaginas</string>
     <string name="tooltip_see_all_bookmarks">Vider tote le marcapaginas</string>
     <string name="tooltip_close_bookmarks">Clauder tote le marcapaginas</string>
     <string name="tooltip_get_help">Obtener adjuta</string>

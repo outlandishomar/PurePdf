@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
@@ -30,7 +29,7 @@ import com.outlandishomar.purepdf.db.BookmarksModel
 import com.outlandishomar.purepdf.db.DatabaseHandler
 import com.outlandishomar.purepdf.db.FilesModel
 import com.outlandishomar.purepdf.ui.BookmarksItemAdapter
-import com.outlandishomar.purepdf.ui.SavPdfViewerLinkHandler
+import com.outlandishomar.purepdf.ui.PdfViewerLinkHandler
 import java.net.URLDecoder
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
@@ -48,8 +47,7 @@ class PDFViewer : AppCompatActivity() {
     var uriOpened: Uri? = null
 
     val timesAfterOpenReviewMessage = 500
-    val timesAfterShowFollowApp = 5
-    val timesAfterLiberaPay = 5000
+    val timesAfterDonateMessage = 5000
 
     var isFullscreenEnabled = false
     var showingTopBar = true
@@ -447,7 +445,7 @@ class PDFViewer : AppCompatActivity() {
                 .pageSnap(single_page)
                 .pageFling(single_page)
                 .nightMode(night_mode)
-                .linkHandler(SavPdfViewerLinkHandler(pdfViewer))
+                .linkHandler(PdfViewerLinkHandler(pdfViewer))
 
                 .onTap {
                     showTopBar()
@@ -487,11 +485,6 @@ class PDFViewer : AppCompatActivity() {
                         buttonSideScroll.isGone = true
                         buttonBottomScroll.isGone = true
                     }
-                }
-                .onDraw { canvas, pageWidth, pageHeight, displayedPage ->
-                    /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        canvas.drawColor(Color.argb(0.4f, 0f, 0f, 0f))
-                    }*/
                 }
                 .onLoad {
                     lastPosition = getSharedPreferences("PDF_PAGES", Context.MODE_PRIVATE).getInt(fileId, 0)
@@ -829,10 +822,6 @@ class PDFViewer : AppCompatActivity() {
         titleElement.text = titleTemp
     }
 
-    override fun onBackPressed() {
-        super.onBackPressed()
-    }
-
     private fun updatePdfPage(pathName: String, currentPage: Int) {
         getSharedPreferences("PDF_PAGES", Context.MODE_PRIVATE).edit().putInt(pathName, currentPage).apply()
         
@@ -989,17 +978,6 @@ class PDFViewer : AppCompatActivity() {
         return sdf.format(Date())
     }
 
-    private fun getPdfPage(pathName: String): Int {
-        val pathNameTemp = getTheFileName(pathName, 0).toMD5() //file-id
-        //return getSharedPreferences(pathNameTemp, Context.MODE_PRIVATE).getInt(pathNameTemp, 0)
-        val databaseHandler = DatabaseHandler(this)
-        return if (databaseHandler.checkFile(pathNameTemp)) {
-            databaseHandler.getFiles(id = pathNameTemp)[0].lastPage
-        } else {
-            0
-        }
-    }
-
     fun getTheFileName(path: String, type: Int = 0): String {
         try {
             var pathTemp = path
@@ -1065,15 +1043,6 @@ class PDFViewer : AppCompatActivity() {
                 getString(R.string.share_file_intent)
             )
         )
-    }
-
-    fun setSaveButton() {
-        //TODO
-
-    }
-
-    fun setPrintButton() {
-        //TODO
     }
 
     fun setRotationLock() {
@@ -1407,31 +1376,21 @@ class PDFViewer : AppCompatActivity() {
             "already_reviewed_app", Context.MODE_PRIVATE
         ).getBoolean("already_reviewed_app", false)
 
-        val alreadyFollow = getSharedPreferences(
-            "already_follow_app", Context.MODE_PRIVATE
-        ).getBoolean("already_follow_app", false)
-
-        val donateLiberaPay = getSharedPreferences(
-            "donate_liberapay", Context.MODE_PRIVATE
-        ).getBoolean("donate_liberapay", false)
+        val alreadyDonated = getSharedPreferences(
+            "donate_kofi", Context.MODE_PRIVATE
+        ).getBoolean("donate_kofi", false)
 
         val buttonReviewNowReview: TextView = findViewById(R.id.buttonReviewNowReview)
         val messageContainerReview: ConstraintLayout = findViewById(R.id.messageContainerReview)
         val buttonHideMessageReview: ImageView = findViewById(R.id.buttonHideMessageDialogReview)
 
-        val buttonFollowNowInstagram: TextView = findViewById(R.id.buttonFollowNowInstagram)
-        val messageContainerInstagram: ConstraintLayout =
-            findViewById(R.id.messageContainerInstagram)
-        val buttonHideMessageInstagram: ImageView =
-            findViewById(R.id.buttonHideMessageDialogInstagram)
-
-        val buttonDonateLiberaPay: TextView = findViewById(R.id.buttonLiberaPay)
-        val messageContainerLiberaPay: ConstraintLayout =
-            findViewById(R.id.messageContainerLiberaPay)
-        val messageTextLiberaPay: TextView =
-            findViewById(R.id.messageTextLiberaPay)
-        val buttonHideMessageLiberaPay: ImageView =
-            findViewById(R.id.buttonHideMessageDialogLiberaPay)
+        val buttonDonate: TextView = findViewById(R.id.buttonDonate)
+        val messageContainerDonate: ConstraintLayout =
+            findViewById(R.id.messageContainerDonate)
+        val messageTextDonate: TextView =
+            findViewById(R.id.messageTextDonate)
+        val buttonHideMessageDonate: ImageView =
+            findViewById(R.id.buttonHideMessageDialogDonate)
 
         buttonReviewNowReview.setOnClickListener {
             if (openOnGooglePlay()) {
@@ -1445,28 +1404,16 @@ class PDFViewer : AppCompatActivity() {
             messageContainerReview.isGone = true
         }
 
-        buttonDonateLiberaPay.setOnClickListener {
-            if (openLiberaPay()) {
-                messageContainerLiberaPay.isGone = true
-                getSharedPreferences("donate_liberapay", Context.MODE_PRIVATE).edit()
-                    .putBoolean("donate_liberapay", true).apply()
+        buttonDonate.setOnClickListener {
+            if (openDonationPage()) {
+                messageContainerDonate.isGone = true
+                getSharedPreferences("donate_kofi", Context.MODE_PRIVATE).edit()
+                    .putBoolean("donate_kofi", true).apply()
             }
         }
 
-        buttonHideMessageLiberaPay.setOnClickListener {
-            messageContainerLiberaPay.isGone = true
-        }
-
-        buttonFollowNowInstagram.setOnClickListener {
-            if (openInstagram()) {
-                messageContainerInstagram.isGone = true
-                getSharedPreferences("already_follow_app", Context.MODE_PRIVATE).edit()
-                    .putBoolean("already_follow_app", true).apply()
-            }
-        }
-
-        buttonHideMessageInstagram.setOnClickListener {
-            messageContainerInstagram.isGone = true
+        buttonHideMessageDonate.setOnClickListener {
+            messageContainerDonate.isGone = true
         }
 
         //check whether show "review on google play" message
@@ -1480,33 +1427,21 @@ class PDFViewer : AppCompatActivity() {
             messageContainerReview.isGone = true
         }
 
-        //check whether show "follow on instagram" message
-        /*//DISABLED FOR NOW
-        if (!alreadyFollow) {
-            if ((timesOpened % timesAfterShowFollowApp) == 0 && timesOpened >= timesAfterShowFollowApp) {
-                messageContainerInstagram.isGone = false
-            } else {
-                messageContainerInstagram.isGone = true
-            }
-        } else {
-            messageContainerInstagram.isGone = true
-        }*/
-
-        //check whether show "donate on liberapay" message
-        if (!donateLiberaPay) {
-            if ((timesOpened % timesAfterLiberaPay) == 0 && timesOpened >= timesAfterLiberaPay) {
-                messageTextLiberaPay.setText(
-                    getString(R.string.text_donate_liberapay).replace(
+        //check whether show the donation message
+        if (!alreadyDonated) {
+            if ((timesOpened % timesAfterDonateMessage) == 0 && timesOpened >= timesAfterDonateMessage) {
+                messageTextDonate.setText(
+                    getString(R.string.text_donate).replace(
                         "{n_times}",
                         timesOpened.toString()
                     )
                 )
-                messageContainerLiberaPay.isGone = false
+                messageContainerDonate.isGone = false
             } else {
-                messageContainerLiberaPay.isGone = true
+                messageContainerDonate.isGone = true
             }
         } else {
-            messageContainerLiberaPay.isGone = true
+            messageContainerDonate.isGone = true
         }
 
         timesOpened++
@@ -1530,52 +1465,13 @@ class PDFViewer : AppCompatActivity() {
         return valueToReturn
     }
 
-    fun openLiberaPay(): Boolean {
-        var valueToReturn = true
-        try {
-            startActivity(
-                Intent(Intent.ACTION_VIEW, Uri.parse("https://www.savpdfviewer.com/donate/"))
-            )
+    fun openDonationPage(): Boolean {
+        return try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(DONATION_URL)))
+            true
         } catch (e: Exception) {
             e.printStackTrace()
-            valueToReturn = false
-        }
-
-        return valueToReturn
-    }
-
-    fun openInstagram(): Boolean {
-        var valueToReturn = true
-        try {
-            startActivity(
-                Intent(instagramIntent(this))
-            )
-        } catch (e: Exception) {
-            println("Exception 10: " + e.toString())
-            valueToReturn = false
-        }
-
-        return valueToReturn
-    }
-
-    private fun instagramIntent(context: Context): Intent {
-        val instaId = "savpdfviewer"
-        val appResolver = "instagram://user?username="
-        val webResolver = "https://instagram.com/"
-        val instaPackageName = "com.instagram.android"
-        val instaLitePackName = "com.instagram.lite"
-        return try {
-            context.packageManager.getPackageInfo(instaPackageName, 0)
-            Intent(Intent.ACTION_VIEW, Uri.parse(appResolver + instaId))
-        } catch (e1: PackageManager.NameNotFoundException) {
-            //println("Instagram not found")
-            try {
-                context.packageManager.getPackageInfo(instaLitePackName, 0)
-                Intent(Intent.ACTION_VIEW, Uri.parse(appResolver + instaId))
-            } catch (e2: PackageManager.NameNotFoundException) {
-                //println("Instagram and Instagram lite not found")
-                Intent(Intent.ACTION_VIEW, Uri.parse(webResolver + instaId))
-            }
+            false
         }
     }
 
@@ -2000,12 +1896,16 @@ class PDFViewer : AppCompatActivity() {
     }
 
     fun openGetHelp() {
-        this.startActivity(
-            Intent(
-                Intent.ACTION_VIEW,
-                Uri.parse("https://www.savpdfviewer.com/help/")
-            )
-        )
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(HELP_URL)))
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    companion object {
+        private const val HELP_URL = "https://github.com/outlandishomar/PurePdf/issues"
+        private const val DONATION_URL = "https://ko-fi.com/outlandishomar"
     }
 
     fun zoomIn() {

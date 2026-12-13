@@ -55,16 +55,6 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")
     implementation("androidx.vectordrawable:vectordrawable:1.2.0")
 
-    val navigation_version = "2.8.9"
-    implementation("androidx.navigation:navigation-fragment:$navigation_version")
-    implementation("androidx.navigation:navigation-ui:$navigation_version")
-    implementation("androidx.navigation:navigation-fragment-ktx:$navigation_version")
-    implementation("androidx.navigation:navigation-ui-ktx:$navigation_version")
-
-    val lifecycle_version = "2.8.7"
-    implementation("androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version")
-
     // Jetpack Compose
     implementation(platform("androidx.compose:compose-bom:2025.02.00"))
     androidTestImplementation(platform("androidx.compose:compose-bom:2025.02.00"))

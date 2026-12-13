@@ -1,2 +1,2 @@
 include(":app")
-rootProject.name = "Sav PDF Viewer"
+rootProject.name = "PurePdf"
