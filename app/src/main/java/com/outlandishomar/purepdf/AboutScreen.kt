@@ -22,10 +22,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.content.Intent
-import androidx.activity.compose.BackHandler
 import com.outlandishomar.purepdf.BuildConfig
 
 private val PurePdfRed = Color(0xFFCC3333)
+private const val DONATION_URL = "https://ko-fi.com/outlandishomar"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,7 +38,7 @@ fun SettingsScreen(
     var showThemeDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
-    BackHandler(onBack = onBackClick)
+    // Back is handled by the SlidePageHost that opened this screen (HomeScreen)
 
     val themeLabel = when (currentTheme) {
         "light" -> "Light"
@@ -100,11 +100,11 @@ fun SettingsScreen(
     // About App screen navigation
     var showAboutScreen by remember { mutableStateOf(false) }
 
-    if (showAboutScreen) {
-        AboutAppScreen(onBackClick = { showAboutScreen = false })
-        return
-    }
-
+    SlidePageHost(
+        page = if (showAboutScreen) true else null,
+        onBack = { showAboutScreen = false },
+        pageContent = { AboutAppScreen(onBackClick = { showAboutScreen = false }) }
+    ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
@@ -176,6 +176,7 @@ fun SettingsScreen(
                 onClick = { showAboutScreen = true }
             )
         }
+    }
     }
 }
 
@@ -301,7 +302,8 @@ private fun ThemeOption(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutAppScreen(onBackClick: () -> Unit) {
-    BackHandler(onBack = onBackClick)
+    // Back is handled by the SlidePageHost that opened this screen (SettingsScreen)
+    val uriHandler = LocalUriHandler.current
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
@@ -310,6 +312,22 @@ fun AboutAppScreen(onBackClick: () -> Unit) {
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                actions = {
+                    IconButton(onClick = {
+                        try {
+                            uriHandler.openUri(DONATION_URL)
+                        } catch (_: Exception) {
+                            // no browser available
+                        }
+                    }) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.donatebutton),
+                            contentDescription = "Donate",
+                            tint = Color.Unspecified,
+                            modifier = Modifier.size(28.dp)
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
@@ -326,7 +344,6 @@ fun AboutAppScreen(onBackClick: () -> Unit) {
                 .fillMaxSize(),
             contentAlignment = Alignment.TopCenter
         ) {
-            val uriHandler = LocalUriHandler.current
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxSize()

@@ -52,11 +52,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.view.HapticFeedbackConstants
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import kotlinx.coroutines.launch
@@ -121,13 +119,17 @@ fun HomeScreen(
         )
     }
 
-    if (showSettingsScreen) {
-        SettingsScreen(
-            onBackClick = { showSettingsScreen = false },
-            onThemeChanged = onThemeChanged,
-            currentTheme = currentTheme
-        )
-    } else {
+    SlidePageHost(
+        page = if (showSettingsScreen) true else null,
+        onBack = { showSettingsScreen = false },
+        pageContent = {
+            SettingsScreen(
+                onBackClick = { showSettingsScreen = false },
+                onThemeChanged = onThemeChanged,
+                currentTheme = currentTheme
+            )
+        }
+    ) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.surface,
             topBar = { PurePdfTopBar(onInfoClick = { showSettingsScreen = true }) },
@@ -340,28 +342,6 @@ private fun PurePdfTopBar(onInfoClick: () -> Unit) {
             )
         },
         actions = {
-            val uriHandler = LocalUriHandler.current
-            val context = LocalContext.current
-            IconButton(onClick = {
-                val donationUrl = "https://ko-fi.com/outlandishomar"
-                try {
-                    uriHandler.openUri(donationUrl)
-                } catch (e: Exception) {
-                    try {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(donationUrl)).apply {
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                        context.startActivity(intent)
-                    } catch (_: Exception) {}
-                }
-            }) {
-                Icon(
-                    painter = painterResource(id = R.drawable.donatebutton),
-                    contentDescription = "Donate",
-                    tint = Color.Unspecified,
-                    modifier = Modifier.size(28.dp)
-                )
-            }
             IconButton(onClick = onInfoClick) {
                 Icon(
                     painter = painterResource(id = R.drawable.settings_svgrepo_com),
