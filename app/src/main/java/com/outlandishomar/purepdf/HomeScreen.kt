@@ -1056,14 +1056,12 @@ private fun CreatePdfSourceDialog(
     onDismiss: () -> Unit,
     onSelect: (CreateSource) -> Unit
 ) {
-    val containerColor = if (isDark) Color(0xFF1B1E28) else Color.White
-    val outlineVariant = if (isDark) Color(0xFF2D3242) else Color(0xFFE2E5EC)
-    val secondaryCardColor = if (isDark) Color(0xFF2B3040) else Color(0xFFF3F4F8)
-    val cancelBgColor = if (isDark) Color(0xFF151820) else Color(0xFFF3F4F8)
-    val primaryAccent = if (isDark) Color(0xFFFFB3AE) else Color(0xFFD9383A)
-    val primaryContainer = Color(0xFFD9383A)
-    val titleColor = if (isDark) Color(0xFFF3F4F6) else Color(0xFF111318)
-    val subtitleColor = if (isDark) Color(0xFF9CA3AF) else Color(0xFF6B7280)
+    val containerColor = if (isDark) Color(0xFF1A1A1A) else Color.White
+    val outlineVariant = if (isDark) Color(0xFF2C2C2C) else Color(0xFFE5E5E5)
+    val secondaryCardColor = if (isDark) Color(0xFF242424) else Color(0xFFF3F3F3)
+    val cancelBgColor = if (isDark) Color(0xFF141414) else Color(0xFFF5F5F5)
+    val titleColor = if (isDark) Color.White else Color(0xFF111111)
+    val subtitleColor = if (isDark) Color(0xFF9E9E9E) else Color(0xFF666666)
     val view = LocalView.current
 
     Dialog(
@@ -1077,12 +1075,12 @@ private fun CreatePdfSourceDialog(
             shadowElevation = 24.dp,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = 24.dp)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp),
+                    .padding(horizontal = 20.dp, vertical = 22.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 // Header
@@ -1102,13 +1100,13 @@ private fun CreatePdfSourceDialog(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.NoteAdd,
                                 contentDescription = null,
-                                tint = primaryAccent,
+                                tint = PurePdfRed,
                                 modifier = Modifier.size(24.dp)
                             )
                             Text(
                                 text = "Create PDF",
-                                fontSize = 28.sp,
-                                lineHeight = 34.sp,
+                                fontSize = 26.sp,
+                                lineHeight = 32.sp,
                                 letterSpacing = (-0.4).sp,
                                 fontWeight = FontWeight.Bold,
                                 color = titleColor
@@ -1116,7 +1114,7 @@ private fun CreatePdfSourceDialog(
                         }
                         Text(
                             text = "Choose where to import from",
-                            fontSize = 14.sp,
+                            fontSize = 13.sp,
                             color = subtitleColor
                         )
                     }
@@ -1144,7 +1142,7 @@ private fun CreatePdfSourceDialog(
                     }
                 }
 
-                // Two side-by-side source cards
+                // Two tall side-by-side source cards
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -1152,10 +1150,10 @@ private fun CreatePdfSourceDialog(
                     // Card 1: Photos (Hero Red)
                     Surface(
                         shape = RoundedCornerShape(24.dp),
-                        color = primaryContainer,
+                        color = PurePdfRed,
                         modifier = Modifier
                             .weight(1f)
-                            .height(164.dp)
+                            .height(192.dp)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null
@@ -1167,7 +1165,7 @@ private fun CreatePdfSourceDialog(
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(16.dp),
+                                .padding(18.dp),
                             verticalArrangement = Arrangement.SpaceBetween
                         ) {
                             Row(
@@ -1179,7 +1177,7 @@ private fun CreatePdfSourceDialog(
                                     imageVector = Icons.Default.PhotoLibrary,
                                     contentDescription = "Photos",
                                     tint = Color.White,
-                                    modifier = Modifier.size(28.dp)
+                                    modifier = Modifier.size(32.dp)
                                 )
                                 Icon(
                                     imageVector = Icons.Default.NorthEast,
@@ -1188,20 +1186,12 @@ private fun CreatePdfSourceDialog(
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(
-                                    text = "Photos",
-                                    fontSize = 19.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White
-                                )
-                                Text(
-                                    text = "Pick images from gallery",
-                                    fontSize = 13.sp,
-                                    lineHeight = 18.sp,
-                                    color = Color.White.copy(alpha = 0.92f)
-                                )
-                            }
+                            Text(
+                                text = "Photos",
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
                         }
                     }
 
@@ -1212,7 +1202,7 @@ private fun CreatePdfSourceDialog(
                         border = BorderStroke(1.dp, outlineVariant),
                         modifier = Modifier
                             .weight(1f)
-                            .height(164.dp)
+                            .height(192.dp)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null
@@ -1224,7 +1214,7 @@ private fun CreatePdfSourceDialog(
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(16.dp),
+                                .padding(18.dp),
                             verticalArrangement = Arrangement.SpaceBetween
                         ) {
                             Row(
@@ -1235,8 +1225,8 @@ private fun CreatePdfSourceDialog(
                                 Icon(
                                     imageVector = Icons.Default.FolderOpen,
                                     contentDescription = "Browse Files",
-                                    tint = primaryAccent,
-                                    modifier = Modifier.size(28.dp)
+                                    tint = PurePdfRed,
+                                    modifier = Modifier.size(32.dp)
                                 )
                                 Icon(
                                     imageVector = Icons.Default.NorthEast,
@@ -1245,20 +1235,12 @@ private fun CreatePdfSourceDialog(
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(
-                                    text = "Browse Files",
-                                    fontSize = 19.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = titleColor
-                                )
-                                Text(
-                                    text = "Images, text, Office, PDF",
-                                    fontSize = 13.sp,
-                                    lineHeight = 18.sp,
-                                    color = subtitleColor
-                                )
-                            }
+                            Text(
+                                text = "Browse Files",
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = titleColor
+                            )
                         }
                     }
                 }
