@@ -43,6 +43,9 @@ import java.io.FileOutputStream
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+/** Where Create PDF imports its files from when chosen directly from the popup. */
+enum class CreateSource { Photos, Files }
+
 /**
  * Runs one of pdfcraft's tools over the app: the Tools tab starts it with a [PdfTool], and it
  * finishes when the tool (or the document it opened) is closed. This is pdfcraft's MainActivity
@@ -120,6 +123,8 @@ open class ToolHostActivity : ComponentActivity() {
     private fun begin(intent: Intent) {
         when (val what = intent.getStringExtra(EXTRA_SHOW)) {
             SHOW_LICENCES -> vm.showLicences = true
+            SHOW_CREATE_PHOTOS -> vm.pickPhotosToPdf()
+            SHOW_CREATE_FILES -> vm.pickFiles(FilePickKind.Create)
             else -> PdfTool.entries.firstOrNull { it.name == what }?.let(vm::start)
         }
     }
@@ -249,10 +254,20 @@ open class ToolHostActivity : ComponentActivity() {
     companion object {
         private const val EXTRA_SHOW = "show"
         private const val SHOW_LICENCES = "licences"
+        private const val SHOW_CREATE_PHOTOS = "create_photos"
+        private const val SHOW_CREATE_FILES = "create_files"
         private const val PICK_KIND = "pickKind"
         private val IMAGES = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
 
         fun toolIntent(context: Context, host: Class<out Activity>, tool: PdfTool): Intent = Intent(context, host).putExtra(EXTRA_SHOW, tool.name)
+
+        fun createPdfIntent(context: Context, host: Class<out Activity>, source: CreateSource): Intent = Intent(context, host).putExtra(
+            EXTRA_SHOW,
+            when (source) {
+                CreateSource.Photos -> SHOW_CREATE_PHOTOS
+                CreateSource.Files -> SHOW_CREATE_FILES
+            },
+        )
 
         fun licencesIntent(context: Context, host: Class<out Activity>): Intent = Intent(context, host).putExtra(EXTRA_SHOW, SHOW_LICENCES)
     }

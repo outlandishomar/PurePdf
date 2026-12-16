@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.toArgb
+import io.github.artcraftandroid.pdfcraft.CreateSource
 import io.github.artcraftandroid.pdfcraft.PdfTool
 import io.github.artcraftandroid.pdfcraft.ToolHostActivity
 import android.provider.OpenableColumns
@@ -219,6 +220,7 @@ class MainActivity : AppCompatActivity() {
                         recentItems = RecentsManager.getRecents(this@MainActivity)
                     },
                     onToolClick = ::openTool,
+                    onCreatePdfClick = ::openCreatePdf,
                     onLicencesClick = {
                         if (toolsSupported()) startActivity(ToolHostActivity.licencesIntent(this@MainActivity, PdfToolsActivity::class.java))
                     },
@@ -309,6 +311,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun openTool(tool: PdfTool) {
         if (toolsSupported()) startActivity(ToolHostActivity.toolIntent(this, PdfToolsActivity::class.java, tool))
+    }
+
+    private fun openCreatePdf(source: CreateSource) {
+        if (toolsSupported()) startActivity(ToolHostActivity.createPdfIntent(this, PdfToolsActivity::class.java, source))
     }
 
     private fun toolsSupported(): Boolean {
