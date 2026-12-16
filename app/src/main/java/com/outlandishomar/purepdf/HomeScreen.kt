@@ -1,9 +1,15 @@
 package com.outlandishomar.purepdf
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -18,19 +24,29 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.CallMerge
+import androidx.compose.material.icons.automirrored.filled.Comment
+import androidx.compose.material.icons.automirrored.filled.NoteAdd
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Compress
+import androidx.compose.material.icons.filled.Crop
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Output
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,7 +67,6 @@ import android.view.HapticFeedbackConstants
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import io.github.artcraftandroid.pdfcraft.PdfTool
-import io.github.artcraftandroid.pdfcraft.ui.home.ToolsTab
 import kotlinx.coroutines.launch
 
 import java.text.SimpleDateFormat
@@ -231,7 +246,7 @@ fun HomeScreen(
                             onToggleFavorite = onToggleFavorite,
                             isDark = isDark
                         )
-                        2 -> ToolsTab(dark = isDark, onTool = onToolClick)
+                        2 -> ToolsPage(onToolClick = onToolClick, isDark = isDark)
                     }
                 }
             }
@@ -825,6 +840,229 @@ private fun RecentListItemRow(
                     tint = if (isDark) Color.LightGray else Color.Gray
                 )
             }
+        }
+    }
+}
+
+// ── Tools Page ──
+
+private enum class PurePdfToolCategory(val label: String) {
+    All("All"),
+    Create("Create"),
+    Edit("Edit"),
+    Convert("Convert")
+}
+
+private data class PurePdfToolItem(
+    val tool: PdfTool,
+    val title: String,
+    val subtitle: String,
+    val icon: ImageVector,
+    val categories: Set<PurePdfToolCategory>
+)
+
+private val purePdfTools = listOf(
+    PurePdfToolItem(PdfTool.Create, "Create PDF", "Images or text to PDF", Icons.AutoMirrored.Filled.NoteAdd, setOf(PurePdfToolCategory.Create)),
+    PurePdfToolItem(PdfTool.Combine, "Combine PDFs", "Merge multiple files", Icons.AutoMirrored.Filled.CallMerge, setOf(PurePdfToolCategory.Create, PurePdfToolCategory.Edit)),
+    PurePdfToolItem(PdfTool.Organize, "Organize Pages", "Reorder, rotate, delete", Icons.Default.EditNote, setOf(PurePdfToolCategory.Edit)),
+    PurePdfToolItem(PdfTool.Edit, "Edit PDF", "Edit text and images", Icons.Default.Edit, setOf(PurePdfToolCategory.Edit)),
+    PurePdfToolItem(PdfTool.FillSign, "Fill & Sign", "Fill forms and sign", Icons.Default.Draw, emptySet()),
+    PurePdfToolItem(PdfTool.Comment, "Add Comment", "Highlight and annotate", Icons.AutoMirrored.Filled.Comment, emptySet()),
+    PurePdfToolItem(PdfTool.Crop, "Crop Pages", "Trim margins and resize", Icons.Default.Crop, setOf(PurePdfToolCategory.Edit)),
+    PurePdfToolItem(PdfTool.Compress, "Compress PDF", "Reduce file size", Icons.Default.Compress, setOf(PurePdfToolCategory.Convert)),
+    PurePdfToolItem(PdfTool.Export, "Export PDF", "To Word, Excel, images", Icons.Default.Output, setOf(PurePdfToolCategory.Convert)),
+    PurePdfToolItem(PdfTool.Protect, "Set Password", "Lock PDF with password", Icons.Default.Lock, setOf(PurePdfToolCategory.Edit))
+)
+
+@Composable
+private fun ToolsPage(
+    onToolClick: (PdfTool) -> Unit,
+    isDark: Boolean
+) {
+    var selectedCategory by rememberSaveable { mutableStateOf(PurePdfToolCategory.All) }
+    val visibleTools = remember(selectedCategory) {
+        if (selectedCategory == PurePdfToolCategory.All) purePdfTools
+        else purePdfTools.filter { selectedCategory in it.categories }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp, vertical = 16.dp)
+    ) {
+        ToolsSegmentedControl(
+            selected = selectedCategory,
+            onSelect = { selectedCategory = it },
+            isDark = isDark,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp)
+        )
+
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(bottom = 84.dp),
+            modifier = Modifier.fillMaxSize()
+        ) {
+            items(visibleTools, key = { it.tool.name }) { item ->
+                ToolCard(
+                    title = item.title,
+                    subtitle = item.subtitle,
+                    icon = item.icon,
+                    isDark = isDark,
+                    onClick = { onToolClick(item.tool) },
+                    modifier = Modifier.animateItem()
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ToolsSegmentedControl(
+    selected: PurePdfToolCategory,
+    onSelect: (PurePdfToolCategory) -> Unit,
+    isDark: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val categories = PurePdfToolCategory.entries
+    val selectedIndex = categories.indexOf(selected).coerceAtLeast(0)
+    val trackColor = if (isDark) Color(0xFF1E1E1E) else Color(0xFFEDEDED)
+    val thumbColor = if (isDark) Color(0xFF2E2E30) else Color.White
+    val inactiveTextColor = if (isDark) Color(0xFF9E9E9E) else Color(0xFF666666)
+    val view = LocalView.current
+
+    BoxWithConstraints(
+        modifier = modifier
+            .height(42.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(trackColor)
+            .padding(3.dp)
+    ) {
+        val segmentWidth = maxWidth / categories.size
+        val indicatorOffset by animateDpAsState(
+            targetValue = segmentWidth * selectedIndex,
+            animationSpec = spring(
+                dampingRatio = 0.82f,
+                stiffness = Spring.StiffnessMediumLow
+            ),
+            label = "segmentIndicator"
+        )
+
+        Surface(
+            shape = RoundedCornerShape(9.dp),
+            color = thumbColor,
+            shadowElevation = if (isDark) 2.dp else 3.dp,
+            modifier = Modifier
+                .offset(x = indicatorOffset)
+                .width(segmentWidth)
+                .fillMaxHeight()
+        ) {}
+
+        Row(modifier = Modifier.fillMaxSize()) {
+            categories.forEach { category ->
+                val isSelected = category == selected
+                val textColor by animateColorAsState(
+                    targetValue = if (isSelected) PurePdfRed else inactiveTextColor,
+                    animationSpec = tween(durationMillis = 180),
+                    label = "segmentText"
+                )
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null
+                        ) {
+                            if (!isSelected) {
+                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                onSelect(category)
+                            }
+                        }
+                ) {
+                    Text(
+                        text = category.label,
+                        fontSize = 14.sp,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                        color = textColor,
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ── Tool Card ──
+
+@Composable
+private fun ToolCard(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    isDark: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val cardColor = if (isDark) Color(0xFF1E1E1E) else Color(0xFFF5F5F5)
+    val textColor = if (isDark) Color.White else Color.Black
+    val subTextColor = if (isDark) Color.LightGray else Color.Gray
+    val iconBgColor = if (isDark) Color(0xFF2C2C2C) else Color(0xFFEEEEEE)
+
+    Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = cardColor),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        onClick = onClick,
+        modifier = modifier
+            .fillMaxWidth()
+            .height(152.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 12.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(52.dp)
+                    .clip(CircleShape)
+                    .background(iconBgColor),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = title,
+                    tint = PurePdfRed,
+                    modifier = Modifier.size(26.dp)
+                )
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = title,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                color = textColor,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = subtitle,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                color = subTextColor,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }
