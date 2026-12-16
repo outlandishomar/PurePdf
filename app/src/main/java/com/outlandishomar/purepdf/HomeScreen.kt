@@ -30,6 +30,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.NoteAdd
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Compress
 import androidx.compose.material.icons.filled.Crop
 import androidx.compose.material.icons.filled.Description
@@ -41,6 +42,7 @@ import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.NorthEast
 import androidx.compose.material.icons.filled.Output
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Search
@@ -1046,7 +1048,7 @@ private fun ToolsSegmentedControl(
     }
 }
 
-// ── Create PDF Source Popup (Apple-style) ──
+// ── Create PDF Source Popup (Expressive Modal) ──
 
 @Composable
 private fun CreatePdfSourceDialog(
@@ -1054,13 +1056,14 @@ private fun CreatePdfSourceDialog(
     onDismiss: () -> Unit,
     onSelect: (CreateSource) -> Unit
 ) {
-    val containerColor = if (isDark) Color(0xFF1C1C1E) else Color.White
-    val groupColor = if (isDark) Color(0xFF262629) else Color(0xFFF4F4F6)
-    val borderColor = if (isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.06f)
-    val dividerColor = if (isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.08f)
-    val titleColor = if (isDark) Color.White else Color.Black
-    val subtitleColor = if (isDark) Color(0xFF9E9E9E) else Color(0xFF666666)
-    val iconTileColor = PurePdfRed.copy(alpha = if (isDark) 0.18f else 0.12f)
+    val containerColor = if (isDark) Color(0xFF1B1E28) else Color.White
+    val outlineVariant = if (isDark) Color(0xFF2D3242) else Color(0xFFE2E5EC)
+    val secondaryCardColor = if (isDark) Color(0xFF2B3040) else Color(0xFFF3F4F8)
+    val cancelBgColor = if (isDark) Color(0xFF151820) else Color(0xFFF3F4F8)
+    val primaryAccent = if (isDark) Color(0xFFFFB3AE) else Color(0xFFD9383A)
+    val primaryContainer = Color(0xFFD9383A)
+    val titleColor = if (isDark) Color(0xFFF3F4F6) else Color(0xFF111318)
+    val subtitleColor = if (isDark) Color(0xFF9CA3AF) else Color(0xFF6B7280)
     val view = LocalView.current
 
     Dialog(
@@ -1068,174 +1071,223 @@ private fun CreatePdfSourceDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
         Surface(
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(28.dp),
             color = containerColor,
-            border = BorderStroke(0.75.dp, borderColor),
-            shadowElevation = 20.dp,
+            border = BorderStroke(1.dp, outlineVariant),
+            shadowElevation = 24.dp,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 28.dp)
+                .padding(horizontal = 16.dp)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 22.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(iconTileColor),
-                    contentAlignment = Alignment.Center
+                // Header
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Top
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.NoteAdd,
-                        contentDescription = null,
-                        tint = PurePdfRed,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Text(
-                    text = "Create PDF",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = titleColor
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = "Choose where to import from",
-                    fontSize = 13.sp,
-                    color = subtitleColor
-                )
-
-                Spacer(modifier = Modifier.height(18.dp))
-
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = groupColor,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        CreatePdfOptionRow(
-                            icon = Icons.Default.PhotoLibrary,
-                            title = "Photos",
-                            subtitle = "Pick images from gallery",
-                            titleColor = titleColor,
-                            subtitleColor = subtitleColor,
-                            iconTileColor = iconTileColor,
-                            onClick = {
-                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                                onSelect(CreateSource.Photos)
-                            }
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.NoteAdd,
+                                contentDescription = null,
+                                tint = primaryAccent,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Text(
+                                text = "Create PDF",
+                                fontSize = 28.sp,
+                                lineHeight = 34.sp,
+                                letterSpacing = (-0.4).sp,
+                                fontWeight = FontWeight.Bold,
+                                color = titleColor
+                            )
+                        }
+                        Text(
+                            text = "Choose where to import from",
+                            fontSize = 14.sp,
+                            color = subtitleColor
                         )
-                        HorizontalDivider(
-                            thickness = 0.5.dp,
-                            color = dividerColor,
-                            modifier = Modifier.padding(start = 68.dp)
-                        )
-                        CreatePdfOptionRow(
-                            icon = Icons.Default.FolderOpen,
-                            title = "Browse Files",
-                            subtitle = "Images, text, Office, PDF",
-                            titleColor = titleColor,
-                            subtitleColor = subtitleColor,
-                            iconTileColor = iconTileColor,
-                            onClick = {
-                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                                onSelect(CreateSource.Files)
-                            }
-                        )
+                    }
+
+                    Surface(
+                        shape = CircleShape,
+                        color = secondaryCardColor,
+                        border = BorderStroke(1.dp, outlineVariant),
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClick = onDismiss
+                            )
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Close",
+                                tint = subtitleColor,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                // Two side-by-side source cards
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    // Card 1: Photos (Hero Red)
+                    Surface(
+                        shape = RoundedCornerShape(24.dp),
+                        color = primaryContainer,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(164.dp)
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null
+                            ) {
+                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                onSelect(CreateSource.Photos)
+                            }
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.Top
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.PhotoLibrary,
+                                    contentDescription = "Photos",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(28.dp)
+                                )
+                                Icon(
+                                    imageVector = Icons.Default.NorthEast,
+                                    contentDescription = null,
+                                    tint = Color.White.copy(alpha = 0.9f),
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = "Photos",
+                                    fontSize = 19.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
+                                )
+                                Text(
+                                    text = "Pick images from gallery",
+                                    fontSize = 13.sp,
+                                    lineHeight = 18.sp,
+                                    color = Color.White.copy(alpha = 0.92f)
+                                )
+                            }
+                        }
+                    }
 
-                Box(
-                    contentAlignment = Alignment.Center,
+                    // Card 2: Browse Files
+                    Surface(
+                        shape = RoundedCornerShape(24.dp),
+                        color = secondaryCardColor,
+                        border = BorderStroke(1.dp, outlineVariant),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(164.dp)
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null
+                            ) {
+                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                onSelect(CreateSource.Files)
+                            }
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.Top
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.FolderOpen,
+                                    contentDescription = "Browse Files",
+                                    tint = primaryAccent,
+                                    modifier = Modifier.size(28.dp)
+                                )
+                                Icon(
+                                    imageVector = Icons.Default.NorthEast,
+                                    contentDescription = null,
+                                    tint = subtitleColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = "Browse Files",
+                                    fontSize = 19.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = titleColor
+                                )
+                                Text(
+                                    text = "Images, text, Office, PDF",
+                                    fontSize = 13.sp,
+                                    lineHeight = 18.sp,
+                                    color = subtitleColor
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Pill Cancel button
+                Surface(
+                    shape = CircleShape,
+                    color = cancelBgColor,
+                    border = BorderStroke(1.dp, outlineVariant),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(46.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(groupColor)
+                        .height(48.dp)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             onClick = onDismiss
                         )
                 ) {
-                    Text(
-                        text = "Cancel",
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = PurePdfRed
-                    )
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = "Cancel",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = subtitleColor
+                        )
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun CreatePdfOptionRow(
-    icon: ImageVector,
-    title: String,
-    subtitle: String,
-    titleColor: Color,
-    subtitleColor: Color,
-    iconTileColor: Color,
-    onClick: () -> Unit
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick
-            )
-            .padding(horizontal = 14.dp, vertical = 13.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(RoundedCornerShape(11.dp))
-                .background(iconTileColor),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = title,
-                tint = PurePdfRed,
-                modifier = Modifier.size(21.dp)
-            )
-        }
-        Spacer(modifier = Modifier.width(14.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = titleColor
-            )
-            Text(
-                text = subtitle,
-                fontSize = 12.sp,
-                color = subtitleColor
-            )
-        }
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = subtitleColor.copy(alpha = 0.7f),
-            modifier = Modifier.size(20.dp)
-        )
     }
 }
 
