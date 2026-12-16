@@ -148,6 +148,9 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     /** A picker (or another screen of the phone's) is open and its answer is still to come. */
     var awaitingResult by mutableStateOf(false)
 
+    /** True right after Create PDF opens its result, showing the custom Create PDF preview page. */
+    var createPreview by mutableStateOf(false)
+
     /** A document left the screen and is still being saved and closed. */
     private var closing by mutableStateOf(false)
 
@@ -308,6 +311,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
 
     /** Leave the viewer: changes are saved first, as the reference does (no prompt). */
     fun closeDocument() {
+        createPreview = false
         val doc = document ?: return
         val eng = engine ?: return
         if (doc.controller.tool != ViewerTool.None) leaveTool(doc)
@@ -2292,6 +2296,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         val uri = withContext(Dispatchers.IO) { files.saveToDownloads(out, DocumentFiles.safeName(name)).also { out.delete() } }
         savedDocuments.trySend(uri to DocumentFiles.safeName(name))
         tell(text(R.string.msg_saved_downloads, name))
+        createPreview = true
         open(uri)
     }
 

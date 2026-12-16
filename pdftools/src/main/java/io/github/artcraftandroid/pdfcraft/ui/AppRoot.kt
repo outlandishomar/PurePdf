@@ -103,7 +103,7 @@ fun AppRoot(vm: AppViewModel, onPickSignatureImage: () -> Unit, onDone: () -> Un
     val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
     androidx.compose.runtime.SideEffect {
         val window = activity?.window ?: return@SideEffect
-        if (doc == null) {
+        if (doc == null || vm.createPreview) {
             val insets = androidx.core.view.WindowCompat.getInsetsController(window, view)
             insets.isAppearanceLightStatusBars = !c.dark
             insets.isAppearanceLightNavigationBars = !c.dark
@@ -115,7 +115,7 @@ fun AppRoot(vm: AppViewModel, onPickSignatureImage: () -> Unit, onDone: () -> Un
     // them, on black, as the reference's does. With Extra Features' status bar in documents the
     // page goes under the camera too, as it does upright (#45): the viewer is laid out full width
     // and keeps its bars clear of the camera itself.
-    val fullWidthViewer = doc != null && vm.statusBarInDocuments
+    val fullWidthViewer = doc != null && !vm.createPreview && vm.statusBarInDocuments
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (fullWidthViewer && doc != null) {
             Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))) { ViewerScreen(vm, doc) }
@@ -127,6 +127,7 @@ fun AppRoot(vm: AppViewModel, onPickSignatureImage: () -> Unit, onDone: () -> Un
         ) {
             when {
                 fullWidthViewer -> Unit
+                doc != null && vm.createPreview -> CreatePdfPreviewScreen(vm, doc)
                 doc != null -> ViewerScreen(vm, doc)
                 else -> Unit
             }
