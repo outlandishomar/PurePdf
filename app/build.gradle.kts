@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.outlandishomar.purepdf"
@@ -72,5 +72,7 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
 
-    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    // the Tools tab
+    implementation(project(":pdftools"))
+
     implementation("io.github.oothp:android-pdf-viewer:3.2.0-beta06")}

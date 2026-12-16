@@ -20,14 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.BrandingWatermark
-import androidx.compose.material.icons.filled.CallMerge
-import androidx.compose.material.icons.filled.Compress
-import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
@@ -35,7 +29,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -57,6 +50,8 @@ import android.provider.OpenableColumns
 import android.view.HapticFeedbackConstants
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import io.github.artcraftandroid.pdfcraft.PdfTool
+import io.github.artcraftandroid.pdfcraft.ui.home.ToolsTab
 import kotlinx.coroutines.launch
 
 import java.text.SimpleDateFormat
@@ -79,13 +74,8 @@ fun HomeScreen(
     onOpenPdfClick: () -> Unit,
     onRecentClick: (RecentPdf) -> Unit,
     onToggleFavorite: (RecentPdf) -> Unit,
-    onPhotoToPdfClick: () -> Unit,
-    onMergePdfClick: () -> Unit,
-    onSplitPdfClick: () -> Unit,
-    onManagePagesClick: () -> Unit,
-    onExtractTextClick: () -> Unit,
-    onWatermarkClick: () -> Unit,
-    onSignatureClick: () -> Unit,
+    onToolClick: (PdfTool) -> Unit,
+    onLicencesClick: () -> Unit,
     onThemeChanged: (String) -> Unit,
     currentTheme: String,
     onListClick: (String) -> Unit,
@@ -126,7 +116,8 @@ fun HomeScreen(
             SettingsScreen(
                 onBackClick = { showSettingsScreen = false },
                 onThemeChanged = onThemeChanged,
-                currentTheme = currentTheme
+                currentTheme = currentTheme,
+                onLicencesClick = onLicencesClick
             )
         }
     ) {
@@ -240,16 +231,7 @@ fun HomeScreen(
                             onToggleFavorite = onToggleFavorite,
                             isDark = isDark
                         )
-                        2 -> ToolsPage(
-                            onPhotoToPdfClick = onPhotoToPdfClick,
-                            onMergePdfClick = onMergePdfClick,
-                            onSplitPdfClick = onSplitPdfClick,
-                            onManagePagesClick = onManagePagesClick,
-                            onExtractTextClick = onExtractTextClick,
-                            onWatermarkClick = onWatermarkClick,
-                            onSignatureClick = onSignatureClick,
-                            isDark = isDark
-                        )
+                        2 -> ToolsTab(dark = isDark, onTool = onToolClick)
                     }
                 }
             }
@@ -845,218 +827,6 @@ private fun RecentListItemRow(
             }
         }
     }
-}
-
-// ── Tools Page ──
-
-@Composable
-private fun ToolsPage(
-    onPhotoToPdfClick: () -> Unit,
-    onMergePdfClick: () -> Unit,
-    onSplitPdfClick: () -> Unit,
-    onManagePagesClick: () -> Unit,
-    onExtractTextClick: () -> Unit,
-    onWatermarkClick: () -> Unit,
-    onSignatureClick: () -> Unit,
-    isDark: Boolean
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        Text(
-            text = "Tools",
-            fontWeight = FontWeight.Bold,
-            fontSize = 20.sp,
-            color = if (isDark) Color.White else Color.DarkGray,
-            modifier = Modifier.padding(bottom = 16.dp)
-        )
-
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxSize()
-        ) {
-            item {
-                ToolCard(
-                    title = "Image to PDF",
-                    subtitle = "Convert images to PDF",
-                    icon = Icons.Default.PhotoLibrary,
-                    isDark = isDark,
-                    onClick = onPhotoToPdfClick
-                )
-            }
-            item {
-                ToolCard(
-                    title = "Merge PDF",
-                    subtitle = "Combine multiple PDFs",
-                    icon = Icons.Default.CallMerge,
-                    isDark = isDark,
-                    onClick = onMergePdfClick
-                )
-            }
-            item {
-                ToolCard(
-                    title = "Split PDF",
-                    subtitle = "Extract selected pages",
-                    icon = Icons.Default.ContentCut,
-                    isDark = isDark,
-                    onClick = onSplitPdfClick
-                )
-            }
-            item {
-                ToolCard(
-                    title = "Manage Pages",
-                    subtitle = "Reorder, delete, insert",
-                    icon = Icons.Default.EditNote,
-                    isDark = isDark,
-                    onClick = onManagePagesClick
-                )
-            }
-            item {
-                ToolCard(
-                    title = "Extract Text",
-                    subtitle = "Extract text from PDF",
-                    icon = Icons.Default.Description,
-                    isDark = isDark,
-                    onClick = onExtractTextClick
-                )
-            }
-
-            item {
-                ToolCard(title = "Add Watermark", subtitle = "Text or image watermark",
-                    icon = Icons.Default.BrandingWatermark, isDark = isDark, onClick = onWatermarkClick)
-            }
-            item {
-                ToolCard(title = "Signature", subtitle = "Draw and place signature",
-                    icon = Icons.Default.Draw, isDark = isDark, onClick = onSignatureClick)
-            }
-        }
-    }
-}
-
-// ── Tool Card ──
-
-@Composable
-private fun ToolCard(
-    title: String,
-    subtitle: String,
-    icon: ImageVector,
-    isDark: Boolean,
-    onClick: () -> Unit
-) {
-    val cardColor = if (isDark) Color(0xFF1E1E1E) else Color(0xFFF5F5F5)
-    val textColor = if (isDark) Color.White else Color.Black
-    val subTextColor = if (isDark) Color.LightGray else Color.Gray
-    val iconBgColor = if (isDark) Color(0xFF2C2C2C) else Color(0xFFEEEEEE)
-
-    Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = cardColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(1f)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(iconBgColor),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = title,
-                    tint = PurePdfRed,
-                    modifier = Modifier.size(28.dp)
-                )
-            }
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                text = title,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp,
-                color = textColor,
-                textAlign = TextAlign.Center
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = subtitle,
-                fontSize = 12.sp,
-                color = subTextColor,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
-}
-
-// ── Merge PDF Name Dialog ──
-
-@Composable
-fun MergePdfNameDialog(
-    onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit
-) {
-    var fileName by remember { mutableStateOf("MergedPDF") }
-    val isDark = isSystemInDarkTheme()
-    val bgColor = if (isDark) Color(0xFF1E1E1E) else Color.White
-    val textColor = if (isDark) Color.White else Color.Black
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = bgColor,
-        title = {
-            Text(
-                text = "Name your merged PDF",
-                fontWeight = FontWeight.Bold,
-                color = textColor
-            )
-        },
-        text = {
-            OutlinedTextField(
-                value = fileName,
-                onValueChange = { fileName = it },
-                label = { Text("File name") },
-                singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = PurePdfRed,
-                    focusedLabelColor = PurePdfRed,
-                    cursorColor = PurePdfRed,
-                    focusedTextColor = textColor,
-                    unfocusedTextColor = textColor
-                ),
-                modifier = Modifier.fillMaxWidth()
-            )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    val name = fileName.trim().ifBlank { "MergedPDF" }
-                    onConfirm(name)
-                }
-            ) {
-                Text("Merge", color = PurePdfRed, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel", color = if (isDark) Color.LightGray else Color.Gray)
-            }
-        }
-    )
 }
 
 // ── Lists Manager (SharedPreferences persistence) ──

@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- pdftools needs Android 10; on older phones the app only says so when a tool is tapped -->
+    <uses-sdk tools:overrideLibrary="io.github.artcraftandroid.pdfcraft" />
 
     <!--<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />-->
 
     <application
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:configChanges="orientation|screenSize"
         android:icon="@mipmap/thepdf_icon"
         android:label="@string/app_name"
@@ -38,6 +44,16 @@
                 <action android:name="android.intent.action.VIEW" />
             </intent-filter>
         </activity>
+
+        <!-- The Tools tab's tools, one at a time -->
+        <activity
+            android:name=".PdfToolsActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.PdfTools"
+            android:windowSoftInputMode="adjustResize" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

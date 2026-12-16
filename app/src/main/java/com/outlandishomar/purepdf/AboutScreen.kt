@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material3.*
@@ -32,7 +33,8 @@ private const val DONATION_URL = "https://ko-fi.com/outlandishomar"
 fun SettingsScreen(
     onBackClick: () -> Unit,
     onThemeChanged: (String) -> Unit,
-    currentTheme: String
+    currentTheme: String,
+    onLicencesClick: () -> Unit
 ) {
     val isDark = isSystemInDarkTheme()
     var showThemeDialog by remember { mutableStateOf(false) }
@@ -103,7 +105,7 @@ fun SettingsScreen(
     SlidePageHost(
         page = if (showAboutScreen) true else null,
         onBack = { showAboutScreen = false },
-        pageContent = { AboutAppScreen(onBackClick = { showAboutScreen = false }) }
+        pageContent = { AboutAppScreen(onBackClick = { showAboutScreen = false }, onLicencesClick = onLicencesClick) }
     ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
@@ -301,7 +303,7 @@ private fun ThemeOption(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AboutAppScreen(onBackClick: () -> Unit) {
+fun AboutAppScreen(onBackClick: () -> Unit, onLicencesClick: () -> Unit) {
     // Back is handled by the SlidePageHost that opened this screen (SettingsScreen)
     val uriHandler = LocalUriHandler.current
     Scaffold(
@@ -369,7 +371,7 @@ fun AboutAppScreen(onBackClick: () -> Unit) {
                     text = "PurePdf is a lightweight, all-in-one PDF manager designed with your security in mind.\n\n" +
                            "• Privacy Focused: No unnecessary permissions required. Your files and data stay strictly on your device.\n" +
                            "• Modern UI & Easy to Use: A clean, intuitive design built to give you the smoothest reading and navigation experience.\n" +
-                           "• Lots of Tools: Merge, split, extract text, and fully manage your documents with powerful built-in tools, completely for free.",
+                           "• Lots of Tools: Edit, sign, comment, combine, organize, compress, export and protect your documents, completely for free.",
                     fontSize = 15.sp,
                     lineHeight = 22.sp,
                     color = if (isSystemInDarkTheme()) Color.LightGray else Color.DarkGray,
@@ -416,6 +418,16 @@ fun AboutAppScreen(onBackClick: () -> Unit) {
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .clickable { uriHandler.openUri("https://outlandishomar.github.io/PurePdf/PRIVACY.html") }
+                    )
+
+                    Text(
+                        text = "Licenses",
+                        fontSize = 14.sp,
+                        color = Color.Gray,
+                        textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .clickable(onClick = onLicencesClick)
                     )
                 }
             }

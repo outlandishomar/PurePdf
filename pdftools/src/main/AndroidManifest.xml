@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- No storage permission: files come through the system's pickers, and what the tools save
+         goes to Downloads through the media store -->
+
+    <!-- Add comment ▸ Voice: recording a voice comment (asked for when first used) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- New scan: the phone's camera app takes the pages. No CAMERA permission: declaring it without
+         granting it makes Android refuse IMAGE_CAPTURE. -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <application>
+        <!-- The tools' files handed to other apps (share, print, the camera app) -->
+        <provider
+            android:name=".ToolsFileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/pdftools_file_paths" />
+        </provider>
+    </application>
+</manifest>

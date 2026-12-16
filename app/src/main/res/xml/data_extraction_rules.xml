@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the tools keep stays on the phone: working copies of documents, signatures, digital IDs -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="Documents/" />
+        <exclude domain="file" path="Created/" />
+        <exclude domain="file" path="models/" />
+        <exclude domain="file" path="digital-ids/" />
+        <exclude domain="file" path="trusted/" />
+        <exclude domain="file" path="signatures/" />
+        <exclude domain="file" path="recent.json" />
+        <exclude domain="file" path="bookmarks.json" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="Documents/" />
+        <exclude domain="file" path="Created/" />
+        <exclude domain="file" path="models/" />
+        <exclude domain="file" path="digital-ids/" />
+        <exclude domain="file" path="trusted/" />
+        <exclude domain="file" path="signatures/" />
+        <exclude domain="file" path="recent.json" />
+        <exclude domain="file" path="bookmarks.json" />
+    </device-transfer>
+</data-extraction-rules>

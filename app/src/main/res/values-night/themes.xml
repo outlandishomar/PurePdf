@@ -17,6 +17,6 @@
         <item name="itemTextColor">@color/dark_white</item>
         <item name="android:state_selected">@color/white</item>
         <item name="android:windowSplashScreenBackground">@color/pure_pdf_red</item>
-        <item name="android:windowBackground">@color/pure_pdf_red</item>
+        <item name="android:windowBackground">@color/window_background</item>
     </style>
 </resources>

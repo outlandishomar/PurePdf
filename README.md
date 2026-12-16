@@ -39,12 +39,18 @@ PurePDF takes standard PDF viewing to the next level with a revamped, modern UI/
 
 ### Built-in PDF Toolkit
 No need to install separate apps or upload your private documents to online converters. PurePDF includes a dedicated **Tools** tab that processes everything locally on your device:
-* **Image to PDF:** Convert single or multiple images directly into a clean PDF document.
-* **Merge PDF:** Combine multiple PDF files into a single, unified document.
-* **Split PDF:** Extract selected pages or split large documents into smaller PDFs.
-* **Manage Pages:** Easily reorder, rotate, delete, or insert pages within any PDF.
-* **Extract Text:** Pull and copy raw text content directly from your PDF files.
-* **Add Watermark:** Stamp custom text or image watermarks onto your documents.
+* **Fill & Sign:** Fill in forms and sign documents with a signature you draw, type, or import.
+* **Add Comment:** Highlight, draw, and add notes to any PDF.
+* **Create PDF:** Turn photos, text, and Office files into a PDF.
+* **Combine Files:** Merge PDFs, images, and Office files into one document.
+* **Organize Pages:** Reorder, rotate, delete, insert, and extract pages.
+* **Crop Pages:** Trim one page or all of them.
+* **Edit PDF:** Change the text and images of a document.
+* **Compress PDF:** Make a document smaller.
+* **Export PDF:** Convert to Word, Excel, PowerPoint, RTF, or images.
+* **Set Password:** Protect a document with a password.
+
+The tools need Android 10 or newer.
 
 ---
 
@@ -89,6 +95,8 @@ You can also support the project for free:
 ## Credits & Acknowledgments
 
 PurePDF is a fork of [Sav PDF Viewer Pro](https://github.com/Sav22999/Sav-PDF-Viewer-Pro) originally developed by **Saverio Morelli**. This project builds upon its core PDF viewer engine by introducing a redesigned UI/UX and a comprehensive suite of built-in PDF manipulation tools.
+
+The **Tools** tab is built on [PdfCraft](https://github.com/storytold/pdfcraft) and [PdfCraft for Android](https://github.com/artcraft-android/pdfcraft-android) (MIT OR Apache-2.0); see [pdftools](pdftools/README.md).
 
 ---
 

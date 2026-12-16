@@ -109,6 +109,8 @@ fun <T : Any> SlidePageHost(
     Box(
         modifier = modifier
             .fillMaxSize()
+            // shows around the base while it's shrunk
+            .background(MaterialTheme.colorScheme.surface)
             .onSizeChanged { containerWidthPx = it.width.toFloat() }
     ) {
         Box(
