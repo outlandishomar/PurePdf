@@ -13,3 +13,13 @@ local.properties
 .vscode/
 .kotlin/
 *.log
+
+# Built apps: published under GitHub Releases, not kept in the source
+*.apk
+*.aab
+/app/release/
+/app/debug/
+
+# Signing keys
+*.jks
+*.keystore
