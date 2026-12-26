@@ -1003,13 +1003,76 @@ private fun ToolsPage(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 96.dp),
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
-            items(PdfTool.entries, key = { it.name }) { tool ->
+            // Scan sits above the rest, across both columns
+            item(key = PdfTool.Scan.name, span = { GridItemSpan(maxLineSpan) }) {
+                ScanCard(
+                    tool = PdfTool.Scan,
+                    isDark = isDark,
+                    onClick = { onToolClick(PdfTool.Scan) }
+                )
+            }
+            items(PdfTool.entries.filter { it != PdfTool.Scan }, key = { it.name }) { tool ->
                 ToolCard(
                     title = tool.title,
                     subtitle = tool.subtitle,
                     icon = tool.icon,
                     isDark = isDark,
                     onClick = { onToolClick(tool) }
+                )
+            }
+        }
+    }
+}
+
+// ── Scan Card ──
+
+/** The wide card for Scan: the icon beside the words, shorter than the other cards. */
+@Composable
+private fun ScanCard(
+    tool: PdfTool,
+    isDark: Boolean,
+    onClick: () -> Unit
+) {
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = if (isDark) Color(0xFF1A1B1F) else Color(0xFFF6F6F9)),
+        border = BorderStroke(1.dp, if (isDark) Color(0xFF282A30) else Color(0xFFE5E5EA)),
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(92.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 18.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // a plain red icon, like the other tools' cards
+            Icon(
+                imageVector = tool.icon,
+                contentDescription = null,
+                tint = PurePdfRed,
+                modifier = Modifier.size(30.dp)
+            )
+            Spacer(modifier = Modifier.width(18.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = tool.title,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 17.sp,
+                    color = if (isDark) Color.White else Color(0xFF111111),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(3.dp))
+                Text(
+                    text = tool.subtitle,
+                    fontSize = 13.sp,
+                    lineHeight = 17.sp,
+                    color = if (isDark) Color(0xFF9E9EA6) else Color(0xFF6B6B73),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

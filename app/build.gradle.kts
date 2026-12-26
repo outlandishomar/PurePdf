@@ -16,6 +16,12 @@ android {
         versionName = "4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Phones only (ARM). Leaves out x86 (emulators, a few Chromebooks), whose copies of
+        // OpenCV and LiteRT would add about 25-30 MB to the APK.
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     buildTypes {
@@ -27,7 +33,15 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
+            // The reader's PDF engine (pdfium) and OpenCV both bring this file. pdfium's copy is
+            // the newer one (NDK r28 vs r27) and works for both; it comes first because the
+            // reader's library is listed before OpenCV below.
+            pickFirsts += "**/libc++_shared.so"
         }
+    }
+    // Scan's model is read straight from the APK, which needs it uncompressed
+    androidResources {
+        noCompress += "tflite"
     }
     buildFeatures {
         compose = true
@@ -76,4 +90,16 @@ dependencies {
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation("androidx.exifinterface:exifinterface:1.4.1")
 
-    implementation("io.github.oothp:android-pdf-viewer:3.2.0-beta06")}
+    implementation("io.github.oothp:android-pdf-viewer:3.2.0-beta06")
+
+    // Scan: camera, page finding (FairScan's model on LiteRT) and image cleanup (OpenCV).
+    // Keep OpenCV after the PDF viewer above (see pickFirsts).
+    implementation("androidx.camera:camera-core:1.6.2")
+    implementation("androidx.camera:camera-camera2:1.6.2")
+    implementation("androidx.camera:camera-lifecycle:1.6.2")
+    implementation("androidx.camera:camera-view:1.6.2")
+    implementation("com.google.ai.edge.litert:litert:1.4.1")
+    implementation("com.google.ai.edge.litert:litert-support:1.4.1")
+    implementation("com.google.ai.edge.litert:litert-metadata:1.4.1")
+    implementation("org.opencv:opencv:4.12.0")
+}

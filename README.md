@@ -39,6 +39,7 @@ PurePDF takes standard PDF viewing to the next level with a revamped, modern UI/
 
 ### Built-in PDF Toolkit
 No need to install separate apps or upload your private documents to online converters. PurePDF includes a dedicated **Tools** tab that processes everything locally on your device:
+* **Scan:** Take pictures of paper pages with the camera. PurePDF finds each page's edges by itself, straightens it, and cleans it up so it looks like a photocopy, then saves them all as one PDF. You can fix the edges, turn, remove, or reorder pages before saving.
 * **Pages:** Merge PDFs, split pages into a new file, delete pages, rotate them, and drag them into order.
 * **Compress:** Make a PDF smaller at one of three levels; the text stays sharp.
 * **Convert:** Turn photos into a PDF, or save each page of a PDF as an image.
@@ -92,6 +93,8 @@ You can also support the project for free:
 PurePDF is a fork of [Sav PDF Viewer Pro](https://github.com/Sav22999/Sav-PDF-Viewer-Pro) originally developed by **Saverio Morelli**. This project builds upon its core PDF viewer engine by introducing a redesigned UI/UX and a comprehensive suite of built-in PDF manipulation tools.
 
 The **Tools** tab runs on [PdfBox-Android](https://github.com/TomRoush/PdfBox-Android), a port of [Apache PDFBox](https://pdfbox.apache.org/) (Apache-2.0).
+
+**Scan** is built on the page detection and image cleanup of [FairScan](https://github.com/pynicolas/FairScan) and its [segmentation model](https://github.com/pynicolas/fairscan-segmentation-model) (both GPL-3.0), running on [OpenCV](https://opencv.org/) and [LiteRT](https://ai.google.dev/edge/litert) (both Apache-2.0).
 
 ---
 

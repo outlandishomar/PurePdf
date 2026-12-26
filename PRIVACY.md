@@ -6,6 +6,10 @@ This privacy policy applies to the PurePdf app (hereby referred to as "Applicati
 
 The Application does not obtain any information when you download and use it. Registration is not required to use the Application.
 
+**Camera**
+
+The Application asks for the camera only when you open the Scan tool, and uses it only to take pictures of the pages you scan. Finding the page, flattening it, and making the PDF all happen on your device. The pictures are never sent anywhere: the Application has no internet access. They are deleted when you close Scan, and only the PDF you save is kept, in your Downloads folder.
+
 **Does the Application collect precise real time location information of the device?**
 
 This Application does not collect precise information about the location of your mobile device.
@@ -32,7 +36,7 @@ The Service Provider is concerned about safeguarding the confidentiality of your
 
 This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to their Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.
 
-This privacy policy is effective as of 2026-03-10
+This privacy policy is effective as of 2026-12-26
 
 **Your Consent**
 

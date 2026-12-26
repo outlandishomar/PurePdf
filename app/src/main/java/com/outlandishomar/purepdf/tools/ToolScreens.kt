@@ -120,7 +120,7 @@ private fun pagesTitle(n: Int) = if (n == 1) "1 Page" else "$n Pages"
 private fun pdfResult(file: SavedFile, detail: String? = null) = ToolResult(listOf(file), savedFolderLabel(), detail)
 
 /** The page grid that most tools show: three or so pages a row, no padding (see [ReorderState]). */
-private val PageColumns = GridCells.Adaptive(104.dp)
+internal val PageColumns = GridCells.Adaptive(104.dp)
 
 // ── Split ──
 
@@ -307,7 +307,7 @@ fun ReorderScreen(uri: Uri, opener: PdfOpener, onBack: () -> Unit, onResult: (To
 
 /** An item that can be picked up: it follows the finger, grows a little, and sits above the rest. */
 @Composable
-private fun LazyGridItemScope.LiftedItem(
+internal fun LazyGridItemScope.LiftedItem(
     reorder: ReorderState,
     key: Any,
     content: @Composable () -> Unit,

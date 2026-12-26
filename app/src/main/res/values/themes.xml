@@ -19,4 +19,10 @@
         <item name="android:windowSplashScreenBackground">@color/pure_pdf_red</item>
         <item name="android:windowBackground">@color/window_background</item>
     </style>
+
+    <!-- The reader: its toolbar sits below the status bar, as it did before Android 15 drew
+         apps under the bars. Works while targetSdk is 35; at 36 the reader must make room itself. -->
+    <style name="Theme.PurePdf.Reader">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+    </style>
 </resources>

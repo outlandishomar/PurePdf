@@ -31,6 +31,10 @@ import androidx.activity.result.PickVisualMediaRequest
 import com.outlandishomar.purepdf.tools.PdfTool
 import com.outlandishomar.purepdf.tools.ToolActivity
 import com.outlandishomar.purepdf.tools.ToolInput
+import com.outlandishomar.purepdf.tools.scan.ScanActivity
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
 import android.provider.OpenableColumns
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -131,6 +135,10 @@ class MainActivity : AppCompatActivity() {
     private val toolPdf = registerForActivityResult(ActivityResultContracts.GetContent()) { uri -> startTool(listOfNotNull(uri)) }
     private val toolFiles = registerForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris -> startTool(uris) }
     private val toolImages = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris -> startTool(uris) }
+    private val askCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) startScan()
+        else Toast.makeText(this, "Scan needs the camera to take pictures of pages.", Toast.LENGTH_LONG).show()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -321,16 +329,38 @@ class MainActivity : AppCompatActivity() {
 
     private fun openTool(tool: PdfTool) {
         if (!toolsSupported()) return
+        if (tool.input == ToolInput.Camera) {
+            openScan()
+            return
+        }
         pickingFor = tool.name
         try {
             when (tool.input) {
                 ToolInput.Pdf -> toolPdf.launch("application/pdf")
                 ToolInput.Pdfs -> toolFiles.launch("application/pdf")
                 ToolInput.Images -> toolImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                ToolInput.Camera -> Unit
             }
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(this, "No app to choose files with", Toast.LENGTH_LONG).show()
         }
+    }
+
+    /** Scan: the camera is asked for here, over the Tools tab, the first time. */
+    private fun openScan() {
+        if (!packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
+            Toast.makeText(this, "This device has no camera.", Toast.LENGTH_LONG).show()
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            startScan()
+        } else {
+            askCamera.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    private fun startScan() {
+        startActivity(Intent(this, ScanActivity::class.java))
     }
 
     /** The files for the tool tapped last were chosen, or none were. */

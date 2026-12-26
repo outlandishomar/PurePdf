@@ -6,6 +6,13 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
 
+    <!-- Scan takes pictures of pages; asked for only when Scan is opened -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- not required, so phones without a camera can still install PurePdf -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -19,6 +26,7 @@
         <activity
             android:name=".PDFViewer"
             android:configChanges="orientation|screenSize"
+            android:theme="@style/Theme.PurePdf.Reader"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -52,6 +60,14 @@
             android:exported="false"
             android:theme="@style/Theme.PurePdf"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Scan: held upright, so the camera and the pages never turn under the user -->
+        <activity
+            android:name=".tools.scan.ScanActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.PurePdf" />
         <activity
             android:name=".LicensesActivity"
             android:configChanges="orientation|screenSize"

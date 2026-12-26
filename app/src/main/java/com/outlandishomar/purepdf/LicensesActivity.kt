@@ -31,6 +31,11 @@ private val licenses = listOf(
     "PdfBox-Android, Apache PDFBox" to "Apache-2.0. The engine of the Tools tab.",
     "AndroidPdfViewer" to "Apache-2.0",
     "PdfiumAndroid" to "Apache-2.0",
+    "FairScan, by the FairScan authors" to "GPL-3.0. Scan finds and cleans up pages with its code.",
+    "FairScan segmentation model" to "GPL-3.0. The model that finds the page in a photo.",
+    "OpenCV" to "Apache-2.0. Flattens and cleans up scanned pages.",
+    "LiteRT (TensorFlow Lite)" to "Apache-2.0. Runs the page-finding model on the phone.",
+    "CameraX" to "Apache-2.0",
     "AndroidX, Jetpack Compose, Material Components" to "Apache-2.0",
     "Kotlin, Kotlin coroutines" to "Apache-2.0",
 )
