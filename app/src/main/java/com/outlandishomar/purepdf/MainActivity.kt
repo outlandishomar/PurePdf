@@ -1,6 +1,7 @@
 package com.outlandishomar.purepdf
 
 import android.content.Context
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
@@ -26,9 +27,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.toArgb
-import io.github.artcraftandroid.pdfcraft.CreateSource
-import io.github.artcraftandroid.pdfcraft.PdfTool
-import io.github.artcraftandroid.pdfcraft.ToolHostActivity
+import androidx.activity.result.PickVisualMediaRequest
+import com.outlandishomar.purepdf.tools.PdfTool
+import com.outlandishomar.purepdf.tools.ToolActivity
+import com.outlandishomar.purepdf.tools.ToolInput
 import android.provider.OpenableColumns
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -120,10 +122,19 @@ fun getFileName(context: Context, uri: Uri): String {
     return result ?: "Unknown Document"
 }
 
+private const val PICKING_FOR = "pickingFor"
+
 class MainActivity : AppCompatActivity() {
+
+    // a tool's files are chosen here, over the Tools tab: the tool only opens once it has them
+    private var pickingFor: String? = null
+    private val toolPdf = registerForActivityResult(ActivityResultContracts.GetContent()) { uri -> startTool(listOfNotNull(uri)) }
+    private val toolFiles = registerForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris -> startTool(uris) }
+    private val toolImages = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris -> startTool(uris) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pickingFor = savedInstanceState?.getString(PICKING_FOR)
 
         val openPdfLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) {
@@ -220,9 +231,8 @@ class MainActivity : AppCompatActivity() {
                         recentItems = RecentsManager.getRecents(this@MainActivity)
                     },
                     onToolClick = ::openTool,
-                    onCreatePdfClick = ::openCreatePdf,
                     onLicencesClick = {
-                        if (toolsSupported()) startActivity(ToolHostActivity.licencesIntent(this@MainActivity, PdfToolsActivity::class.java))
+                        startActivity(Intent(this@MainActivity, LicensesActivity::class.java))
                     },
                     onThemeChanged = { newTheme ->
                         prefs.edit().putString("theme", newTheme).apply()
@@ -310,15 +320,33 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openTool(tool: PdfTool) {
-        if (toolsSupported()) startActivity(ToolHostActivity.toolIntent(this, PdfToolsActivity::class.java, tool))
+        if (!toolsSupported()) return
+        pickingFor = tool.name
+        try {
+            when (tool.input) {
+                ToolInput.Pdf -> toolPdf.launch("application/pdf")
+                ToolInput.Pdfs -> toolFiles.launch("application/pdf")
+                ToolInput.Images -> toolImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, "No app to choose files with", Toast.LENGTH_LONG).show()
+        }
     }
 
-    private fun openCreatePdf(source: CreateSource) {
-        if (toolsSupported()) startActivity(ToolHostActivity.createPdfIntent(this, PdfToolsActivity::class.java, source))
+    /** The files for the tool tapped last were chosen, or none were. */
+    private fun startTool(files: List<Uri>) {
+        val tool = PdfTool.byName(pickingFor)
+        pickingFor = null
+        if (tool != null && files.isNotEmpty()) startActivity(ToolActivity.intent(this, tool, files))
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(PICKING_FOR, pickingFor)
     }
 
     private fun toolsSupported(): Boolean {
-        if (!PdfTool.supported) Toast.makeText(this, "The tools need Android 10 or newer", Toast.LENGTH_LONG).show()
+        if (!PdfTool.supported) Toast.makeText(this, "The tools need Android 7 or newer", Toast.LENGTH_LONG).show()
         return PdfTool.supported
     }
 

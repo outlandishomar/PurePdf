@@ -1,2 +1,2 @@
-include(":app", ":pdftools")
+include(":app")
 rootProject.name = "PurePdf"

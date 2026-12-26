@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- pdftools needs Android 10; on older phones the app only says so when a tool is tapped -->
-    <uses-sdk tools:overrideLibrary="io.github.artcraftandroid.pdfcraft" />
-
-    <!--<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />-->
+    <!-- Before Android 10, saving the tools' results in Downloads/PurePdf needs this -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
     <application
         android:allowBackup="true"
@@ -45,15 +44,20 @@
             </intent-filter>
         </activity>
 
-        <!-- The Tools tab's tools, one at a time -->
+        <!-- The Tools tab: every tool runs here once its files are chosen -->
         <activity
-            android:name=".PdfToolsActivity"
+            android:name=".tools.ToolActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
             android:enableOnBackInvokedCallback="true"
             android:exported="false"
-            android:launchMode="singleTop"
-            android:theme="@style/Theme.PdfTools"
+            android:theme="@style/Theme.PurePdf"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".LicensesActivity"
+            android:configChanges="orientation|screenSize"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="false"
+            android:theme="@style/Theme.PurePdf" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

@@ -39,18 +39,13 @@ PurePDF takes standard PDF viewing to the next level with a revamped, modern UI/
 
 ### Built-in PDF Toolkit
 No need to install separate apps or upload your private documents to online converters. PurePDF includes a dedicated **Tools** tab that processes everything locally on your device:
-* **Fill & Sign:** Fill in forms and sign documents with a signature you draw, type, or import.
-* **Add Comment:** Highlight, draw, and add notes to any PDF.
-* **Create PDF:** Turn photos, text, and Office files into a PDF.
-* **Combine Files:** Merge PDFs, images, and Office files into one document.
-* **Organize Pages:** Reorder, rotate, delete, insert, and extract pages.
-* **Crop Pages:** Trim one page or all of them.
-* **Edit PDF:** Change the text and images of a document.
-* **Compress PDF:** Make a document smaller.
-* **Export PDF:** Convert to Word, Excel, PowerPoint, RTF, or images.
-* **Set Password:** Protect a document with a password.
+* **Pages:** Merge PDFs, split pages into a new file, delete pages, rotate them, and drag them into order.
+* **Compress:** Make a PDF smaller at one of three levels; the text stays sharp.
+* **Convert:** Turn photos into a PDF, or save each page of a PDF as an image.
 
-The tools need Android 10 or newer.
+Every tool works the same way: pick the file, choose an option or two, and tap one button. The result is saved in **Downloads/PurePdf** and shows up in Recent. Locked PDFs ask for their password first.
+
+The tools need Android 7 or newer.
 
 ---
 
@@ -96,7 +91,7 @@ You can also support the project for free:
 
 PurePDF is a fork of [Sav PDF Viewer Pro](https://github.com/Sav22999/Sav-PDF-Viewer-Pro) originally developed by **Saverio Morelli**. This project builds upon its core PDF viewer engine by introducing a redesigned UI/UX and a comprehensive suite of built-in PDF manipulation tools.
 
-The **Tools** tab is built on [PdfCraft](https://github.com/storytold/pdfcraft) and [PdfCraft for Android](https://github.com/artcraft-android/pdfcraft-android) (MIT OR Apache-2.0); see [pdftools](pdftools/README.md).
+The **Tools** tab runs on [PdfBox-Android](https://github.com/TomRoush/PdfBox-Android), a port of [Apache PDFBox](https://pdfbox.apache.org/) (Apache-2.0).
 
 ---
 

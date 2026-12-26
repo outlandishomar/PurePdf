@@ -10,10 +10,10 @@ android {
 
     defaultConfig {
         applicationId = "com.outlandishomar.purepdf"
-        minSdk = 21
+        minSdk = 24
         targetSdk = 35
-        versionCode = 72
-        versionName = "3.3"
+        versionCode = 73
+        versionName = "4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -72,7 +72,8 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
 
-    // the Tools tab
-    implementation(project(":pdftools"))
+    // PDF engine of the Tools tab
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    implementation("androidx.exifinterface:exifinterface:1.4.1")
 
     implementation("io.github.oothp:android-pdf-viewer:3.2.0-beta06")}

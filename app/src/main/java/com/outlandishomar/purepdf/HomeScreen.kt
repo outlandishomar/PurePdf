@@ -3,6 +3,7 @@ package com.outlandishomar.purepdf
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -17,37 +18,27 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.CallMerge
-import androidx.compose.material.icons.automirrored.filled.Comment
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.NoteAdd
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Compress
-import androidx.compose.material.icons.filled.Crop
 import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Draw
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.EditNote
-import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.NorthEast
-import androidx.compose.material.icons.filled.Output
-import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -55,12 +46,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -73,10 +66,8 @@ import android.view.HapticFeedbackConstants
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import io.github.artcraftandroid.pdfcraft.CreateSource
-import io.github.artcraftandroid.pdfcraft.PdfTool
 import kotlinx.coroutines.launch
+import com.outlandishomar.purepdf.tools.PdfTool
 
 import java.text.SimpleDateFormat
 import java.util.*
@@ -99,7 +90,6 @@ fun HomeScreen(
     onRecentClick: (RecentPdf) -> Unit,
     onToggleFavorite: (RecentPdf) -> Unit,
     onToolClick: (PdfTool) -> Unit,
-    onCreatePdfClick: (CreateSource) -> Unit,
     onLicencesClick: () -> Unit,
     onThemeChanged: (String) -> Unit,
     currentTheme: String,
@@ -148,88 +138,17 @@ fun HomeScreen(
     ) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.surface,
-            topBar = { PurePdfTopBar(onInfoClick = { showSettingsScreen = true }) },
-            floatingActionButton = {
-                FloatingActionButton(
-                    onClick = onOpenPdfClick,
-                    containerColor = PurePdfRed,
-                    contentColor = Color.White,
-                    shape = CircleShape
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.newfile_icon),
-                        contentDescription = "Open PDF",
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-            }
+            topBar = { PurePdfTopBar(onInfoClick = { showSettingsScreen = true }) }
         ) { innerPadding ->
             val pagerState = rememberPagerState(initialPage = 1, pageCount = { 3 })
             val coroutineScope = rememberCoroutineScope()
-            val tabTitles = listOf("Lists", "Recent", "Tools")
-            val tabIcons = listOf(R.drawable.listsonered, Icons.Default.Description, Icons.Default.Build)
+            val surfaceColor = MaterialTheme.colorScheme.surface
 
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                // ── Tab Row ──
-                TabRow(
-                    selectedTabIndex = pagerState.currentPage,
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = PurePdfRed,
-                    indicator = @Composable { tabPositions ->
-                        if (pagerState.currentPage < tabPositions.size) {
-                            TabRowDefaults.SecondaryIndicator(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .wrapContentSize(Alignment.BottomStart),
-                                color = PurePdfRed
-                            )
-                        }
-                    }
-                ) {
-                    tabTitles.forEachIndexed { index, title ->
-                        Tab(
-                            selected = pagerState.currentPage == index,
-                            onClick = {
-                                coroutineScope.launch {
-                                    pagerState.animateScrollToPage(index)
-                                }
-                            },
-                            text = {
-                                Text(
-                                    text = title,
-                                    fontWeight = if (pagerState.currentPage == index) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (pagerState.currentPage == index) PurePdfRed
-                                            else if (isDark) Color.LightGray else Color.Gray
-                                )
-                            },
-                            icon = {
-                                val iconTint = if (pagerState.currentPage == index) PurePdfRed
-                                               else if (isDark) Color.LightGray else Color.Gray
-                                val iconItem = tabIcons[index]
-                                if (iconItem is androidx.compose.ui.graphics.vector.ImageVector) {
-                                    Icon(
-                                        imageVector = iconItem,
-                                        contentDescription = title,
-                                        tint = iconTint,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                } else if (iconItem is Int) {
-                                    Icon(
-                                        painter = painterResource(id = iconItem),
-                                        contentDescription = title,
-                                        tint = iconTint,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                            }
-                        )
-                    }
-                }
-
                 // ── Horizontal Pager ──
                 HorizontalPager(
                     state = pagerState,
@@ -258,11 +177,174 @@ fun HomeScreen(
                         )
                         2 -> ToolsPage(
                             onToolClick = onToolClick,
-                            onCreatePdfClick = onCreatePdfClick,
                             isDark = isDark
                         )
                     }
                 }
+
+                // Soft bottom scrim so scrolling content glides behind the floating nav bar
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .align(Alignment.BottomCenter)
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    surfaceColor.copy(alpha = 0.85f)
+                                )
+                            )
+                        )
+                )
+
+                // ── Floating Bottom Nav Bar + Open PDF FAB ──
+                FloatingBottomNavRow(
+                    selectedPage = pagerState.currentPage,
+                    isDark = isDark,
+                    onSelectPage = { index ->
+                        coroutineScope.launch {
+                            pagerState.animateScrollToPage(index)
+                        }
+                    },
+                    onOpenPdfClick = onOpenPdfClick,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 14.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FloatingBottomNavRow(
+    selectedPage: Int,
+    isDark: Boolean,
+    onSelectPage: (Int) -> Unit,
+    onOpenPdfClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val barColor = if (isDark) Color(0xFF1A1B1F).copy(alpha = 0.96f) else Color.White.copy(alpha = 0.96f)
+    val barBorder = if (isDark) Color(0xFF2B2D33) else Color(0xFFE4E4E8)
+    val inactiveColor = if (isDark) Color(0xFF9E9EA6) else Color(0xFF66666E)
+    val view = LocalView.current
+    val tabTitles = listOf("Lists", "Recent", "Tools")
+    val tabIcons = listOf<Any>(R.drawable.listsonered, Icons.Default.Description, Icons.Default.Build)
+
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = barColor,
+            border = BorderStroke(1.dp, barBorder),
+            shadowElevation = if (isDark) 14.dp else 10.dp,
+            modifier = Modifier
+                .weight(1f)
+                .height(58.dp)
+        ) {
+            BoxWithConstraints(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(5.dp)
+            ) {
+                val segmentWidth = maxWidth / tabTitles.size
+                val pillOffset by animateDpAsState(
+                    targetValue = segmentWidth * selectedPage,
+                    animationSpec = spring(
+                        dampingRatio = 0.82f,
+                        stiffness = Spring.StiffnessMediumLow
+                    ),
+                    label = "bottomNavPill"
+                )
+
+                Surface(
+                    shape = CircleShape,
+                    color = PurePdfRed,
+                    shadowElevation = 4.dp,
+                    modifier = Modifier
+                        .offset(x = pillOffset)
+                        .width(segmentWidth)
+                        .fillMaxHeight()
+                ) {}
+
+                Row(modifier = Modifier.fillMaxSize()) {
+                    tabTitles.forEachIndexed { index, title ->
+                        val isSelected = selectedPage == index
+                        val contentColor by animateColorAsState(
+                            targetValue = if (isSelected) Color.White else inactiveColor,
+                            animationSpec = tween(durationMillis = 180),
+                            label = "bottomNavText"
+                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clickable(
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = null
+                                ) {
+                                    if (!isSelected) {
+                                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                        onSelectPage(index)
+                                    }
+                                }
+                        ) {
+                            when (val iconItem = tabIcons[index]) {
+                                is ImageVector -> Icon(
+                                    imageVector = iconItem,
+                                    contentDescription = title,
+                                    tint = contentColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                is Int -> Icon(
+                                    painter = painterResource(id = iconItem),
+                                    contentDescription = title,
+                                    tint = contentColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = title,
+                                fontFamily = sfProFontFamily,
+                                fontSize = 13.sp,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                color = contentColor,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Open PDF circular FAB beside the floating bar
+        Surface(
+            shape = CircleShape,
+            color = PurePdfRed,
+            shadowElevation = if (isDark) 12.dp else 8.dp,
+            modifier = Modifier
+                .size(58.dp)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onOpenPdfClick
+                )
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    painter = painterResource(id = R.drawable.newfile_icon),
+                    contentDescription = "Open PDF",
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
             }
         }
     }
@@ -283,6 +365,17 @@ private fun RecentTabContent(
     isDark: Boolean
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
+        Text(
+            text = "Recent",
+            fontFamily = sfProFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 40.sp,
+            lineHeight = 46.sp,
+            letterSpacing = (-0.8).sp,
+            color = if (isDark) Color(0xFFF3F4F6) else Color(0xFF111111),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 10.dp)
+        )
+
         // Search bar
         RecentSearchBar(
             query = query,
@@ -301,12 +394,17 @@ private fun RecentTabContent(
         if (items.isEmpty() && query.isBlank()) {
             EmptyRecentState(
                 showOnlyFavorites = showOnlyFavorites,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(bottom = 84.dp)
             )
         } else if (items.isEmpty()) {
             // Search produced no results
             Box(
-                modifier = Modifier.weight(1f).fillMaxWidth(),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(bottom = 84.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -379,7 +477,8 @@ private fun RecentSearchBar(
     onQueryChange: (String) -> Unit
 ) {
     val isDark = isSystemInDarkTheme()
-    val cardColor = if (isDark) Color(0xFF1E1E1E) else Color(0xFFF5F5F5)
+    val cardColor = if (isDark) Color(0xFF1A1B1F) else Color(0xFFF2F2F5)
+    val borderColor = if (isDark) Color(0xFF2B2D33) else Color(0xFFE2E2E7)
     val textColor = if (isDark) Color.White else Color.Black
 
     OutlinedTextField(
@@ -387,30 +486,47 @@ private fun RecentSearchBar(
         onValueChange = onQueryChange,
         textStyle = androidx.compose.ui.text.TextStyle(
             color = textColor,
-            fontSize = 16.sp
+            fontSize = 15.sp
         ),
         placeholder = {
-            Text("Search documents", color = if (isDark) Color.LightGray else Color.Gray)
+            Text(
+                "Search documents",
+                color = if (isDark) Color(0xFF8E8E96) else Color.Gray,
+                fontSize = 15.sp
+            )
         },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Search,
                 contentDescription = "Search",
-                tint = PurePdfRed
+                tint = PurePdfRed,
+                modifier = Modifier.size(21.dp)
             )
         },
+        trailingIcon = if (query.isNotEmpty()) {
+            {
+                IconButton(onClick = { onQueryChange("") }) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Clear",
+                        tint = if (isDark) Color(0xFF8E8E96) else Color.Gray,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        } else null,
         singleLine = true,
-        shape = RoundedCornerShape(12.dp),
+        shape = CircleShape,
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = cardColor,
             unfocusedContainerColor = cardColor,
             focusedBorderColor = PurePdfRed,
-            unfocusedBorderColor = if (isDark) Color.DarkGray else Color.LightGray,
+            unfocusedBorderColor = borderColor,
             cursorColor = PurePdfRed
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     )
 }
 
@@ -494,7 +610,7 @@ private fun RecentSection(
         if (isGridView) {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxSize()
@@ -510,7 +626,7 @@ private fun RecentSection(
             }
         } else {
             LazyColumn(
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
@@ -538,23 +654,25 @@ private fun RecentItemCard(
     onToggleFavorite: () -> Unit
 ) {
     val isDark = isSystemInDarkTheme()
-    val cardColor = if (isDark) Color(0xFF1E1E1E) else Color(0xFFF5F5F5)
+    val cardColor = if (isDark) Color(0xFF18191D) else Color(0xFFF7F7F9)
+    val borderColor = if (isDark) Color(0xFF282A30) else Color(0xFFE5E5EA)
     val textColor = if (isDark) Color.White else Color.Black
-    val thumbBgColor = if (isDark) Color(0xFF2C2C2C) else Color(0xFFEEEEEE)
+    val thumbBgColor = if (isDark) Color(0xFF23252C) else Color(0xFFECECF0)
     val view = LocalView.current
 
     val dateText = remember(pdf.timestamp) {
-        val sdf = SimpleDateFormat("hh:mm a | MMM dd, yyyy", Locale.getDefault())
+        val sdf = SimpleDateFormat("hh:mm a · MMM dd, yyyy", Locale.getDefault())
         sdf.format(Date(pdf.timestamp))
     }
 
     Card(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = cardColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = BorderStroke(1.dp, borderColor),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = {
@@ -568,8 +686,7 @@ private fun RecentItemCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(120.dp)
-                    .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
+                    .height(118.dp)
                     .background(thumbBgColor),
                 contentAlignment = Alignment.Center
             ) {
@@ -577,7 +694,7 @@ private fun RecentItemCard(
                     painter = painterResource(id = R.drawable.pdffileinred),
                     contentDescription = "PDF Icon",
                     tint = Color.Unspecified,
-                    modifier = Modifier.size(40.dp)
+                    modifier = Modifier.size(44.dp)
                 )
                 IconButton(
                     onClick = {
@@ -589,14 +706,14 @@ private fun RecentItemCard(
                     Icon(
                         imageVector = if (pdf.isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
                         contentDescription = "Toggle Favorite",
-                        tint = if (pdf.isFavorite) PurePdfRed else Color.Gray,
+                        tint = if (pdf.isFavorite) PurePdfRed else Color(0xFF8E8E96),
                         modifier = Modifier.size(20.dp)
                     )
                 }
             }
 
             // Info
-            Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                 Text(
                     text = pdf.name,
                     fontWeight = FontWeight.SemiBold,
@@ -605,11 +722,13 @@ private fun RecentItemCard(
                     overflow = TextOverflow.Ellipsis,
                     color = textColor
                 )
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(3.dp))
                 Text(
                     text = dateText,
                     fontSize = 11.sp,
-                    color = PurePdfRed.copy(alpha = 0.7f)
+                    color = PurePdfRed.copy(alpha = 0.8f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
@@ -860,414 +979,38 @@ private fun RecentListItemRow(
 
 // ── Tools Page ──
 
-private enum class PurePdfToolCategory(val label: String) {
-    All("All"),
-    Create("Create"),
-    Edit("Edit"),
-    Convert("Convert")
-}
-
-private data class PurePdfToolItem(
-    val tool: PdfTool,
-    val title: String,
-    val subtitle: String,
-    val icon: ImageVector,
-    val categories: Set<PurePdfToolCategory>
-)
-
-private val purePdfTools = listOf(
-    PurePdfToolItem(PdfTool.Create, "Create PDF", "Images or text to PDF", Icons.AutoMirrored.Filled.NoteAdd, setOf(PurePdfToolCategory.Create)),
-    PurePdfToolItem(PdfTool.Combine, "Combine PDFs", "Merge multiple files", Icons.AutoMirrored.Filled.CallMerge, setOf(PurePdfToolCategory.Create, PurePdfToolCategory.Edit)),
-    PurePdfToolItem(PdfTool.Organize, "Organize Pages", "Reorder, rotate, delete", Icons.Default.EditNote, setOf(PurePdfToolCategory.Edit)),
-    PurePdfToolItem(PdfTool.Edit, "Edit PDF", "Edit text and images", Icons.Default.Edit, setOf(PurePdfToolCategory.Edit)),
-    PurePdfToolItem(PdfTool.FillSign, "Fill & Sign", "Fill forms and sign", Icons.Default.Draw, emptySet()),
-    PurePdfToolItem(PdfTool.Comment, "Add Comment", "Highlight and annotate", Icons.AutoMirrored.Filled.Comment, emptySet()),
-    PurePdfToolItem(PdfTool.Crop, "Crop Pages", "Trim margins and resize", Icons.Default.Crop, setOf(PurePdfToolCategory.Edit)),
-    PurePdfToolItem(PdfTool.Compress, "Compress PDF", "Reduce file size", Icons.Default.Compress, setOf(PurePdfToolCategory.Convert)),
-    PurePdfToolItem(PdfTool.Export, "Export PDF", "To Word, Excel, images", Icons.Default.Output, setOf(PurePdfToolCategory.Convert)),
-    PurePdfToolItem(PdfTool.Protect, "Set Password", "Lock PDF with password", Icons.Default.Lock, setOf(PurePdfToolCategory.Edit))
-)
-
 @Composable
 private fun ToolsPage(
     onToolClick: (PdfTool) -> Unit,
-    onCreatePdfClick: (CreateSource) -> Unit,
     isDark: Boolean
 ) {
-    var selectedCategory by rememberSaveable { mutableStateOf(PurePdfToolCategory.All) }
-    var showCreatePdfDialog by remember { mutableStateOf(false) }
-    val visibleTools = remember(selectedCategory) {
-        if (selectedCategory == PurePdfToolCategory.All) purePdfTools
-        else purePdfTools.filter { selectedCategory in it.categories }
-    }
-    val surfaceColor = MaterialTheme.colorScheme.surface
-
-    if (showCreatePdfDialog) {
-        CreatePdfSourceDialog(
-            isDark = isDark,
-            onDismiss = { showCreatePdfDialog = false },
-            onSelect = { source ->
-                showCreatePdfDialog = false
-                onCreatePdfClick(source)
-            }
+    Column(modifier = Modifier.fillMaxSize()) {
+        Text(
+            text = "Tools",
+            fontFamily = sfProFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 40.sp,
+            lineHeight = 46.sp,
+            letterSpacing = (-0.8).sp,
+            color = if (isDark) Color(0xFFF3F4F6) else Color(0xFF111111),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp)
         )
-    }
 
-    Box(modifier = Modifier.fillMaxSize()) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 72.dp, bottom = 88.dp),
-            modifier = Modifier.fillMaxSize()
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 96.dp),
+            modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
-            items(visibleTools, key = { it.tool.name }) { item ->
+            items(PdfTool.entries, key = { it.name }) { tool ->
                 ToolCard(
-                    title = item.title,
-                    subtitle = item.subtitle,
-                    icon = item.icon,
+                    title = tool.title,
+                    subtitle = tool.subtitle,
+                    icon = tool.icon,
                     isDark = isDark,
-                    onClick = {
-                        if (item.tool == PdfTool.Create) showCreatePdfDialog = true
-                        else onToolClick(item.tool)
-                    },
-                    modifier = Modifier.animateItem()
+                    onClick = { onToolClick(tool) }
                 )
-            }
-        }
-
-        // Subtle top fade so scrolling cards glide smoothly under the floating bar
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(44.dp)
-                .align(Alignment.TopCenter)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            surfaceColor.copy(alpha = 0.85f),
-                            surfaceColor.copy(alpha = 0f)
-                        )
-                    )
-                )
-        )
-
-        ToolsSegmentedControl(
-            selected = selectedCategory,
-            onSelect = { selectedCategory = it },
-            isDark = isDark,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp)
-        )
-    }
-}
-
-@Composable
-private fun ToolsSegmentedControl(
-    selected: PurePdfToolCategory,
-    onSelect: (PurePdfToolCategory) -> Unit,
-    isDark: Boolean,
-    modifier: Modifier = Modifier
-) {
-    val categories = PurePdfToolCategory.entries
-    val selectedIndex = categories.indexOf(selected).coerceAtLeast(0)
-    val trackColor = if (isDark) Color(0xFF1C1C1E).copy(alpha = 0.92f) else Color(0xFFECECEE).copy(alpha = 0.94f)
-    val borderColor = if (isDark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.08f)
-    val thumbColor = if (isDark) Color(0xFF323236) else Color.White
-    val inactiveTextColor = if (isDark) Color(0xFF9E9E9E) else Color(0xFF666666)
-    val view = LocalView.current
-
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = trackColor,
-        border = BorderStroke(0.75.dp, borderColor),
-        shadowElevation = if (isDark) 10.dp else 8.dp,
-        modifier = modifier.height(44.dp)
-    ) {
-        BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(3.dp)
-        ) {
-            val segmentWidth = maxWidth / categories.size
-            val indicatorOffset by animateDpAsState(
-                targetValue = segmentWidth * selectedIndex,
-                animationSpec = spring(
-                    dampingRatio = 0.82f,
-                    stiffness = Spring.StiffnessMediumLow
-                ),
-                label = "segmentIndicator"
-            )
-
-            Surface(
-                shape = RoundedCornerShape(11.dp),
-                color = thumbColor,
-                shadowElevation = if (isDark) 2.dp else 3.dp,
-                modifier = Modifier
-                    .offset(x = indicatorOffset)
-                    .width(segmentWidth)
-                    .fillMaxHeight()
-            ) {}
-
-            Row(modifier = Modifier.fillMaxSize()) {
-                categories.forEach { category ->
-                    val isSelected = category == selected
-                    val textColor by animateColorAsState(
-                        targetValue = if (isSelected) PurePdfRed else inactiveTextColor,
-                        animationSpec = tween(durationMillis = 180),
-                        label = "segmentText"
-                    )
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null
-                            ) {
-                                if (!isSelected) {
-                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                                    onSelect(category)
-                                }
-                            }
-                    ) {
-                        Text(
-                            text = category.label,
-                            fontSize = 14.sp,
-                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                            color = textColor,
-                            maxLines = 1
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-// ── Create PDF Source Popup (Expressive Modal) ──
-
-@Composable
-private fun CreatePdfSourceDialog(
-    isDark: Boolean,
-    onDismiss: () -> Unit,
-    onSelect: (CreateSource) -> Unit
-) {
-    val containerColor = if (isDark) Color(0xFF1A1A1A) else Color.White
-    val outlineVariant = if (isDark) Color(0xFF2C2C2C) else Color(0xFFE5E5E5)
-    val secondaryCardColor = if (isDark) Color(0xFF242424) else Color(0xFFF3F3F3)
-    val cancelBgColor = if (isDark) Color(0xFF141414) else Color(0xFFF5F5F5)
-    val titleColor = if (isDark) Color.White else Color(0xFF111111)
-    val subtitleColor = if (isDark) Color(0xFF9E9E9E) else Color(0xFF666666)
-    val view = LocalView.current
-
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
-    ) {
-        Surface(
-            shape = RoundedCornerShape(28.dp),
-            color = containerColor,
-            border = BorderStroke(1.dp, outlineVariant),
-            shadowElevation = 24.dp,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 22.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp)
-            ) {
-                // Header
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.NoteAdd,
-                                contentDescription = null,
-                                tint = PurePdfRed,
-                                modifier = Modifier.size(24.dp)
-                            )
-                            Text(
-                                text = "Create PDF",
-                                fontSize = 26.sp,
-                                lineHeight = 32.sp,
-                                letterSpacing = (-0.4).sp,
-                                fontWeight = FontWeight.Bold,
-                                color = titleColor
-                            )
-                        }
-                        Text(
-                            text = "Choose where to import from",
-                            fontSize = 13.sp,
-                            color = subtitleColor
-                        )
-                    }
-
-                    Surface(
-                        shape = CircleShape,
-                        color = secondaryCardColor,
-                        border = BorderStroke(1.dp, outlineVariant),
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
-                                onClick = onDismiss
-                            )
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = "Close",
-                                tint = subtitleColor,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                }
-
-                // Two tall side-by-side source cards
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    // Card 1: Photos (Hero Red)
-                    Surface(
-                        shape = RoundedCornerShape(24.dp),
-                        color = PurePdfRed,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(192.dp)
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null
-                            ) {
-                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                                onSelect(CreateSource.Photos)
-                            }
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(18.dp),
-                            verticalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.Top
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.PhotoLibrary,
-                                    contentDescription = "Photos",
-                                    tint = Color.White,
-                                    modifier = Modifier.size(32.dp)
-                                )
-                                Icon(
-                                    imageVector = Icons.Default.NorthEast,
-                                    contentDescription = null,
-                                    tint = Color.White.copy(alpha = 0.9f),
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                            Text(
-                                text = "Photos",
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White
-                            )
-                        }
-                    }
-
-                    // Card 2: Browse Files
-                    Surface(
-                        shape = RoundedCornerShape(24.dp),
-                        color = secondaryCardColor,
-                        border = BorderStroke(1.dp, outlineVariant),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(192.dp)
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null
-                            ) {
-                                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                                onSelect(CreateSource.Files)
-                            }
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(18.dp),
-                            verticalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.Top
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.FolderOpen,
-                                    contentDescription = "Browse Files",
-                                    tint = PurePdfRed,
-                                    modifier = Modifier.size(32.dp)
-                                )
-                                Icon(
-                                    imageVector = Icons.Default.NorthEast,
-                                    contentDescription = null,
-                                    tint = subtitleColor,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                            Text(
-                                text = "Browse Files",
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = titleColor
-                            )
-                        }
-                    }
-                }
-
-                // Pill Cancel button
-                Surface(
-                    shape = CircleShape,
-                    color = cancelBgColor,
-                    border = BorderStroke(1.dp, outlineVariant),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                            onClick = onDismiss
-                        )
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(
-                            text = "Cancel",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = subtitleColor
-                        )
-                    }
-                }
             }
         }
     }
@@ -1281,42 +1024,69 @@ private fun ToolCard(
     subtitle: String,
     icon: ImageVector,
     isDark: Boolean,
+    featured: Boolean = false,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val cardColor = if (isDark) Color(0xFF1E1E1E) else Color(0xFFF5F5F5)
-    val textColor = if (isDark) Color.White else Color.Black
-    val subTextColor = if (isDark) Color.LightGray else Color.Gray
-    val iconBgColor = if (isDark) Color(0xFF2C2C2C) else Color(0xFFEEEEEE)
+    val cardColor = when {
+        featured -> PurePdfRed
+        isDark -> Color(0xFF1A1B1F)
+        else -> Color(0xFFF6F6F9)
+    }
+    val borderColor = when {
+        featured -> Color.Transparent
+        isDark -> Color(0xFF282A30)
+        else -> Color(0xFFE5E5EA)
+    }
+    val textColor = when {
+        featured -> Color.White
+        isDark -> Color.White
+        else -> Color(0xFF111111)
+    }
+    val subTextColor = when {
+        featured -> Color.White.copy(alpha = 0.85f)
+        isDark -> Color(0xFF9E9EA6)
+        else -> Color(0xFF6B6B73)
+    }
 
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = cardColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = if (featured) null else BorderStroke(1.dp, borderColor),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (featured) 4.dp else 0.dp),
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
-            .height(152.dp)
+            .height(148.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 12.dp, vertical = 16.dp),
+                .padding(horizontal = 14.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .size(52.dp)
-                    .clip(CircleShape)
-                    .background(iconBgColor),
-                contentAlignment = Alignment.Center
-            ) {
+            if (featured) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = title,
+                        tint = Color.White,
+                        modifier = Modifier.size(26.dp)
+                    )
+                }
+            } else {
                 Icon(
                     imageVector = icon,
                     contentDescription = title,
                     tint = PurePdfRed,
-                    modifier = Modifier.size(26.dp)
+                    modifier = Modifier.size(30.dp)
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -1543,47 +1313,186 @@ private fun ListsTabContent(
         )
     }
 
-    if (lists.isEmpty()) {
-        // Empty state – centered red circle with plus
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            FloatingActionButton(
-                onClick = { showCreateDialog = true },
-                containerColor = PurePdfRed,
-                contentColor = Color.White,
-                shape = CircleShape,
-                modifier = Modifier.size(72.dp)
+    Column(modifier = Modifier.fillMaxSize()) {
+        Text(
+            text = "Lists",
+            fontFamily = sfProFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 40.sp,
+            lineHeight = 46.sp,
+            letterSpacing = (-0.8).sp,
+            color = if (isDark) Color(0xFFF3F4F6) else Color(0xFF111111),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 10.dp)
+        )
+
+        if (lists.isEmpty()) {
+            // Empty state – centered large dashed folder card ("New List")
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(bottom = 84.dp),
+                contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Create List",
-                    modifier = Modifier.size(36.dp)
+                EmptyNewListFolderCard(
+                    isDark = isDark,
+                    onClick = { showCreateDialog = true }
                 )
+            }
+        } else {
+            // Grid of folder cards
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+            ) {
+                items(lists.size) { index ->
+                    ListFolderCard(
+                        name = lists[index],
+                        isDark = isDark,
+                        onClick = { onListClick(lists[index]) },
+                        onLongClick = { listActionsTarget = lists[index] }
+                    )
+                }
+                // "+" card at the end to create more lists
+                item {
+                    AddListCard(onClick = { showCreateDialog = true }, isDark = isDark)
+                }
             }
         }
-    } else {
-        // Grid of folder cards
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier.fillMaxSize()
+    }
+}
+
+@Composable
+private fun EmptyNewListFolderCard(
+    isDark: Boolean,
+    onClick: () -> Unit
+) {
+    val folderColor = if (isDark) Color(0xFF1A1C22) else Color(0xFFF0F0F4)
+    val borderColor = PurePdfRed.copy(alpha = 0.85f)
+    val paperColor = if (isDark) Color(0xFFF5F5F5) else Color.White
+    val foldColor = if (isDark) Color(0xFFC8C8CE) else Color(0xFFDCDCE2)
+    val titleColor = if (isDark) Color.White else Color(0xFF111111)
+    val subTextColor = if (isDark) Color(0xFF9E9EA6) else Color(0xFF6B6B73)
+
+    Box(
+        modifier = Modifier
+            .width(276.dp)
+            .aspectRatio(1.06f)
+            .clip(RoundedCornerShape(22.dp))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick
+            )
+    ) {
+        // Paper layer peeking out from behind the folder
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.86f)
+                .fillMaxHeight(0.84f)
+                .align(Alignment.TopCenter)
+                .padding(top = 6.dp)
         ) {
-            items(lists.size) { index ->
-                ListFolderCard(
-                    name = lists[index],
-                    isDark = isDark,
-                    onClick = { onListClick(lists[index]) },
-                    onLongClick = { listActionsTarget = lists[index] }
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val w = size.width
+                val h = size.height
+                val r = 14.dp.toPx()
+                val fold = 34.dp.toPx()
+
+                val paperPath = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(r, 0f)
+                    lineTo(w - fold, 0f)
+                    lineTo(w, fold)
+                    lineTo(w, h - r)
+                    quadraticTo(w, h, w - r, h)
+                    lineTo(r, h)
+                    quadraticTo(0f, h, 0f, h - r)
+                    lineTo(0f, r)
+                    quadraticTo(0f, 0f, r, 0f)
+                    close()
+                }
+                drawPath(paperPath, paperColor)
+
+                val foldPath = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(w - fold, 0f)
+                    lineTo(w - fold, fold - r / 2)
+                    quadraticTo(w - fold, fold, w - fold + r / 2, fold)
+                    lineTo(w, fold)
+                    close()
+                }
+                drawPath(foldPath, foldColor)
+            }
+        }
+
+        // Folder body with red dashed outline
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = 34.dp, start = 2.dp, end = 2.dp, bottom = 2.dp)
+        ) {
+            val w = size.width
+            val h = size.height
+            val r = 20.dp.toPx()
+            val tabW = w * 0.42f
+            val tabH = h * 0.19f
+
+            val folderPath = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, r)
+                quadraticTo(0f, 0f, r, 0f)
+                lineTo(tabW - r, 0f)
+                cubicTo(tabW, 0f, tabW, tabH, tabW + r, tabH)
+                lineTo(w - r, tabH)
+                quadraticTo(w, tabH, w, tabH + r)
+                lineTo(w, h - r)
+                quadraticTo(w, h, w - r, h)
+                lineTo(r, h)
+                quadraticTo(0f, h, 0f, h - r)
+                close()
+            }
+            drawPath(path = folderPath, color = folderColor)
+            drawPath(
+                path = folderPath,
+                color = borderColor,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(
+                    width = 2.2.dp.toPx(),
+                    pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(16f, 14f))
                 )
-            }
-            // "+" card at the end to create more lists
-            item {
-                AddListCard(onClick = { showCreateDialog = true }, isDark = isDark)
-            }
+            )
+        }
+
+        // Centered "+", "New List", and subtitle inside the folder body
+        Column(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .padding(top = 56.dp, start = 20.dp, end = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = "New List",
+                tint = PurePdfRed,
+                modifier = Modifier.size(44.dp)
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "New List",
+                fontFamily = sfProFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 22.sp,
+                color = titleColor
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "Tap to create a collection",
+                fontSize = 13.sp,
+                color = subTextColor,
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
